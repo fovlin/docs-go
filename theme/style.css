@@ -8,11 +8,10 @@
 	--text: light-dark(#181818, #ffffff);
 	--muted: light-dark(#484848, #cfcfcf);
 	--faint: light-dark(#707070, #808080);
-	--accent: light-dark(#cf6f00, #ff8f00);
-	--accent-hover: light-dark(#ff8f00, #ffaf4f);
+	--accent: light-dark(#ff8f00, #cf6f00);
+	--accent-hover: light-dark(#cf6f00, #ff8f00);
 	--accent-soft: light-dark(#ff8f000f, #ff8f000f);
-	--on-accent: light-dark(#1f1508, #181614);
-	--link: light-dark(#8f4f00, #ffaf4f);
+	--link: light-dark(#8f4f00, #ff9f2f);
 	--green: light-dark(#2f6f2f, #4f8f4f);
 	--amber: light-dark(#8f4f00, #8f4f00);
 	--red: light-dark(#8f2f2f, #cf4f4f);
@@ -88,10 +87,6 @@ body.sidebar-open {
 	display: none !important;
 }
 
-a {
-	color: inherit;
-}
-
 button {
 	font-family: inherit;
 }
@@ -135,7 +130,7 @@ svg {
 	padding: 8px 14px;
 	border-radius: var(--radius-sm);
 	background: var(--accent);
-	color: var(--on-accent);
+	color: var(--text);
 	text-decoration: none;
 	transform: translateY(-200%);
 }
@@ -1291,6 +1286,14 @@ svg {
 	color: var(--muted);
 }
 
+.btn-line {
+	margin: 16px 0px;
+}
+
+.btn-line a {
+	color: var(--text);
+}
+
 .btn {
 	display: inline-flex;
 	align-items: center;
@@ -1316,13 +1319,11 @@ svg {
 .btn-primary {
 	border: 1.6px solid var(--accent);
 	background: var(--accent);
-	color: var(--on-accent);
 }
 
 .btn-primary:hover {
 	border-color: var(--accent-hover);
 	background: var(--accent-hover);
-	color: var(--on-accent);
 }
 
 @media print {
