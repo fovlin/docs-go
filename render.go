@@ -185,7 +185,7 @@ func (app *App) notFoundPage() *RenderState {
 		`<p class="not-found-code">404</p>` +
 		`<h1>` + html.EscapeString(app.UI.NotFoundTitle) + `</h1>` +
 		`<p>` + html.EscapeString(app.UI.NotFoundText) + `</p>` +
-		`<p><a class="btn btn-primary" href="` + html.EscapeString(escapePath("/")) + `">` + html.EscapeString(app.UI.BackHome) + `</a></p>` +
+		`<div class="btn-line"><a class="btn btn-primary" href="` + html.EscapeString(escapePath("/")) + `">` + html.EscapeString(app.UI.BackHome) + `</a></div>` +
 		`</div>`,
 	}
 
