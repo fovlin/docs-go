@@ -236,6 +236,7 @@ svg {
 
 .nav-link.active {
 	color: var(--link);
+	font-weight: 500;
 }
 
 .topbar-actions {
@@ -464,7 +465,7 @@ svg {
 .sidebar-link.active {
 	background: var(--accent-soft);
 	color: var(--link);
-	font-weight: 550;
+	font-weight: 500;
 }
 
 .sidebar-group-row {
@@ -1029,7 +1030,7 @@ svg {
 	overflow: hidden;
 	color: var(--link);
 	font-size: 14px;
-	font-weight: 550;
+	font-weight: 500;
 	white-space: nowrap;
 	text-overflow: ellipsis;
 }
@@ -1137,6 +1138,7 @@ svg {
 
 	.mobile-nav-link.active {
 		background: var(--accent-soft);
+		font-weight: 500;
 		color: var(--link);
 	}
 
@@ -1306,7 +1308,7 @@ svg {
 	background: var(--surface);
 	color: var(--text);
 	font-size: 14px;
-	font-weight: 550;
+	font-weight: 500;
 	text-decoration: none;
 }
 
