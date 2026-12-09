@@ -41,7 +41,7 @@ func (app *App) renderPageHTML(page *Page, data []byte) ([]byte, error) {
 
 	state := &RenderState{Page: page}
 	state.Nav = app.navFor(page.URL)
-	state.Sidebar = app.sidebarFor(page.URL)
+	state.Sidebar = app.applySidebar(page.URL)
 	app.applyNavigation(state)
 	state.Body = document.Render(func(destination string, image bool) string {
 		return app.resolveDestination(page, destination, image)

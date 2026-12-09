@@ -126,7 +126,7 @@ func (app *App) matchedSidebar(pageURL string) []*SidebarNode {
 	return nil
 }
 
-func (app *App) sidebarFor(pageURL string) []*SidebarNode {
+func (app *App) applySidebar(pageURL string) []*SidebarNode {
 	if app.Sidebar == nil {
 		return nil
 	}

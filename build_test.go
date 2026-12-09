@@ -129,7 +129,7 @@ func TestAppPrevNext(t *testing.T) {
 	app := loadTestProject(t, root)
 
 	page := mustPage(t, app, "guide/start.md")
-	state := &RenderState{Page: page, Sidebar: app.sidebarFor(page.URL)}
+	state := &RenderState{Page: page, Sidebar: app.applySidebar(page.URL)}
 	app.applyNavigation(state)
 	if state.Prev == nil || state.Prev.Text != "Overview" || state.Prev.Href != "/guide" {
 		t.Errorf("prev = %+v", state.Prev)
@@ -262,14 +262,14 @@ func TestSidebarCanLinkToAnotherSidebar(t *testing.T) {
 
 	app := loadTestProject(t, root)
 	page := mustPage(t, app, "guide/start.md")
-	state := &RenderState{Page: page, Sidebar: app.sidebarFor(page.URL)}
+	state := &RenderState{Page: page, Sidebar: app.applySidebar(page.URL)}
 	app.applyNavigation(state)
 
 	if state.Next == nil || state.Next.Href != "/reference/cli" || state.Next.Text != "CLI" {
 		t.Fatalf("cross-sidebar next = %+v", state.Next)
 	}
 
-	target := app.sidebarFor("/reference/cli")
+	target := app.applySidebar("/reference/cli")
 	if len(target) != 1 || target[0].Text != "Reference" {
 		t.Fatalf("target sidebar = %+v", target)
 	}
