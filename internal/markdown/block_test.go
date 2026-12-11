@@ -167,12 +167,12 @@ func TestOpensBlock(t *testing.T) {
 	}
 
 	for _, source := range openers {
-		if blockKindAt(strings.Split(source, "\n"), 0) == blockParagraph {
+		if !startsBlock(strings.Split(source, "\n"), 0) {
 			t.Errorf("%q did not open a block", source)
 		}
 	}
 
-	if blockKindAt([]string{"plain text"}, 0) != blockParagraph {
+	if startsBlock([]string{"plain text"}, 0) {
 		t.Fatal("plain paragraph opened a block")
 	}
 }

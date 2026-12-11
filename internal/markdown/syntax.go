@@ -6,58 +6,40 @@ import (
 	"strings"
 )
 
-// blockKind is the kind of block that starts on a source line.
-type blockKind int
-
-const (
-	blockParagraph blockKind = iota
-	blockFence
-	blockIndentedCode
-	blockHeading
-	blockThematicBreak
-	blockBlockquote
-	blockList
-	blockContainer
-	blockTable
-)
-
-// lineKind classifies the block that starts on one line. A table is only
-// identifiable together with its delimiter line and is resolved by blockKindAt.
-func lineKind(line string) blockKind {
+// startsNonTableBlock reports whether line opens any block except a table.
+// Table detection needs the next line and is handled by startsBlock.
+func startsNonTableBlock(line string) bool {
 	if _, _, _, ok := fenceStart(line); ok {
-		return blockFence
+		return true
 	}
 	if width, _ := leadingSpace(line); width >= 4 {
-		return blockIndentedCode
+		return true
 	}
 	if _, _, ok := headingStart(line); ok {
-		return blockHeading
+		return true
 	}
 	if thematicBreak(line) {
-		return blockThematicBreak
+		return true
 	}
 	if blockquoteStart(line) {
-		return blockBlockquote
+		return true
 	}
 	if _, ok := parseListMarker(line); ok {
-		return blockList
+		return true
 	}
 	if _, _, ok := containerStart(line); ok {
-		return blockContainer
+		return true
 	}
-	return blockParagraph
+	return false
 }
 
-// blockKindAt classifies the block at index, resolving the one construct that
-// needs more than a single line: a table header and its delimiter.
-func blockKindAt(lines []string, index int) blockKind {
-	kind := lineKind(lines[index])
-	if kind == blockParagraph {
-		if _, _, ok := tableStart(lines, index); ok {
-			return blockTable
-		}
+// startsBlock reports whether a new block starts at index.
+func startsBlock(lines []string, index int) bool {
+	if startsNonTableBlock(lines[index]) {
+		return true
 	}
-	return kind
+	_, _, ok := tableStart(lines, index)
+	return ok
 }
 
 // listMarker describes one list item marker as recognised on a line.
@@ -244,7 +226,7 @@ func isContainerClose(line string) bool {
 // isTableRow reports whether a line can be a table row: it contains a pipe and
 // does not start any other block, which is what ends a table body.
 func isTableRow(line string) bool {
-	return strings.ContainsRune(line, '|') && lineKind(line) == blockParagraph
+	return strings.ContainsRune(line, '|') && !startsNonTableBlock(line)
 }
 
 // tableAlignPattern matches one delimiter cell: optional colons around at

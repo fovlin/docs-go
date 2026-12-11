@@ -31,30 +31,35 @@ func (p *parser) parseBlocksUntil(lines []string, stop func(string) bool) ([]blo
 }
 
 // parseBlock parses the block starting at start and returns the first line
-// after it. Each parser re-recognises its own opener, which keeps the
-// construct's metadata and its parser in one place. stop only constrains
-// paragraph continuation; other parsers consume their own content.
+// after it. Opener metadata is recognised once here and passed to the parser,
+// so block constructors do not re-scan their opening line.
 func (p *parser) parseBlock(lines []string, start int, stop func(string) bool) (block, int) {
-	switch blockKindAt(lines, start) {
-	case blockFence:
-		return fencedCode(lines, start)
-	case blockIndentedCode:
-		return indentedCode(lines, start)
-	case blockHeading:
-		return p.heading(lines[start]), start + 1
-	case blockThematicBreak:
-		return thematicBreakBlock{}, start + 1
-	case blockBlockquote:
-		return p.blockquote(lines, start)
-	case blockList:
-		return p.list(lines, start)
-	case blockContainer:
-		return p.container(lines, start)
-	case blockTable:
-		return table(lines, start)
-	default:
-		return p.paragraph(lines, start, stop)
+	line := lines[start]
+	if char, length, info, ok := fenceStart(line); ok {
+		return fencedCode(lines, start, char, length, info)
 	}
+	if width, _ := leadingSpace(line); width >= 4 {
+		return indentedCode(lines, start)
+	}
+	if level, text, ok := headingStart(line); ok {
+		return p.heading(level, text), start + 1
+	}
+	if thematicBreak(line) {
+		return thematicBreakBlock{}, start + 1
+	}
+	if blockquoteStart(line) {
+		return p.blockquote(lines, start)
+	}
+	if marker, ok := parseListMarker(line); ok {
+		return p.list(lines, start, marker)
+	}
+	if kind, title, ok := containerStart(line); ok {
+		return p.container(lines, start, kind, title)
+	}
+	if header, aligns, ok := tableStart(lines, start); ok {
+		return table(lines, start, header, aligns)
+	}
+	return p.paragraph(lines, start, stop)
 }
 
 type headingBlock struct {
@@ -63,8 +68,7 @@ type headingBlock struct {
 	inlines []inline
 }
 
-func (p *parser) heading(line string) block {
-	level, text, _ := headingStart(line)
+func (p *parser) heading(level int, text string) block {
 	inlines := parseInline(text)
 	plain := plainInlines(inlines)
 	id := p.uniqueHeadingID(plain)
@@ -86,7 +90,7 @@ func (p *parser) paragraph(lines []string, start int, stop func(string) bool) (b
 		if stop != nil && stop(lines[end+1]) {
 			break
 		}
-		if blockKindAt(lines, end+1) != blockParagraph {
+		if startsBlock(lines, end+1) {
 			break
 		}
 		end++
@@ -106,8 +110,7 @@ type codeBlock struct {
 	language string
 }
 
-func fencedCode(lines []string, start int) (block, int) {
-	char, length, info, _ := fenceStart(lines[start])
+func fencedCode(lines []string, start int, char byte, length int, info string) (block, int) {
 	end, closed := fenceEnd(lines, start+1, char, length)
 
 	indent, _ := leadingSpace(lines[start])
@@ -197,15 +200,18 @@ type listItem struct {
 	loose    bool
 }
 
-func (p *parser) list(lines []string, start int) (block, int) {
-	first, _ := parseListMarker(lines[start])
+func (p *parser) list(lines []string, start int, first listMarker) (block, int) {
 	list := &listBlock{ordered: first.ordered, start: first.start}
 
 	index := start
+	marker := first
 	for index < len(lines) {
-		marker, ok := parseListMarker(lines[index])
-		if !ok || !marker.continues(first) {
-			break
+		if index != start {
+			var ok bool
+			marker, ok = parseListMarker(lines[index])
+			if !ok || !marker.continues(first) {
+				break
+			}
 		}
 		item, next := p.listItem(lines, index, marker)
 		list.items = append(list.items, item)
@@ -266,8 +272,7 @@ type tableCell struct {
 	inlines []inline
 }
 
-func table(lines []string, start int) (block, int) {
-	header, aligns, _ := tableStart(lines, start)
+func table(lines []string, start int, header, aligns []string) (block, int) {
 	end := start + 1
 	for end+1 < len(lines) && isTableRow(lines[end+1]) {
 		end++
@@ -299,9 +304,7 @@ type containerBlock struct {
 	children []block
 }
 
-func (p *parser) container(lines []string, start int) (block, int) {
-	kind, title, _ := containerStart(lines[start])
-
+func (p *parser) container(lines []string, start int, kind, title string) (block, int) {
 	children, consumed := p.parseBlocksUntil(lines[start+1:], isContainerClose)
 	next := start + 1 + consumed
 	if next < len(lines) && isContainerClose(lines[next]) {
