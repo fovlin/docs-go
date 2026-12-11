@@ -282,6 +282,7 @@ svg {
 }
 
 .page-menu-title {
+	color: var(--title);
 	display: block;
 	padding: 4px 0px;
 	white-space: nowrap;
