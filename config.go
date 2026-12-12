@@ -66,6 +66,7 @@ type SocialLink struct {
 type UIConfig struct {
 	SkipToContent string `json:"skip_to_content"`
 	Menu          string `json:"menu"`
+	PageMenu      string `json:"page_menu"`
 	Theme         string `json:"theme"`
 	EditPage      string `json:"edit_page"`
 	LastUpdated   string `json:"last_updated"`
@@ -82,34 +83,13 @@ type OutlineConfig struct {
 }
 
 func defaults() Config {
-	return Config{
-		Title:       defaultTitle,
-		Description: defaultDescription,
-		Lang:        defaultLang,
-		SrcDir:      defaultSrcDir,
-		OutDir:      defaultOutDir,
-		PublicDir:   defaultPublicDir,
+	config := Config{
 		CleanURLs:   true,
-		SidebarFile: defaultSidebarFile,
-		Appearance:  "auto",
-		Outline:     OutlineConfig{Label: "On this page", Level: []int{2, 3}},
 		LastUpdated: true,
 		PrevNext:    true,
-		PrevText:    "Previous page",
-		NextText:    "Next page",
-		UI: UIConfig{
-			SkipToContent: "Skip to content",
-			Menu:          "Menu",
-			Theme:         "Toggle theme",
-			EditPage:      "Edit this page",
-			LastUpdated:   "Last updated",
-			NotFoundTitle: "Page not found",
-			NotFoundText:  "The page you are looking for does not exist or has moved.",
-			BackHome:      "Back to home",
-			Copy:          "Copy",
-			Copied:        "Copied",
-		},
 	}
+	config.applyDefaults()
+	return config
 }
 
 func loadConfig(projectRoot string, configFile string) (Config, string, error) {
@@ -140,7 +120,7 @@ func loadConfig(projectRoot string, configFile string) (Config, string, error) {
 		return Config{}, absolute, fmt.Errorf("parse %s: %w", absolute, err)
 	}
 
-	config.normalize()
+	config.applyDefaults()
 	if err := config.validate(); err != nil {
 		return Config{}, absolute, fmt.Errorf("%s: %w", absolute, err)
 	}
@@ -148,7 +128,7 @@ func loadConfig(projectRoot string, configFile string) (Config, string, error) {
 	return config, absolute, nil
 }
 
-func (config *Config) normalize() {
+func (config *Config) applyDefaults() {
 	config.Title = firstNonEmpty(config.Title, defaultTitle)
 	config.Description = firstNonEmpty(config.Description, defaultDescription)
 	config.Lang = firstNonEmpty(config.Lang, defaultLang)
@@ -173,7 +153,24 @@ func (config *Config) normalize() {
 	config.PrevText = firstNonEmpty(config.PrevText, "Previous page")
 	config.NextText = firstNonEmpty(config.NextText, "Next page")
 
-	defaultsForUI(&config.UI)
+	if config.Nav == nil {
+		config.Nav = []NavItem{}
+	}
+	if config.SocialLinks == nil {
+		config.SocialLinks = []SocialLink{}
+	}
+
+	config.UI.SkipToContent = firstNonEmpty(config.UI.SkipToContent, "Skip to content")
+	config.UI.Menu = firstNonEmpty(config.UI.Menu, "Menu")
+	config.UI.PageMenu = firstNonEmpty(config.UI.PageMenu, "Page menu")
+	config.UI.Theme = firstNonEmpty(config.UI.Theme, "Toggle theme")
+	config.UI.EditPage = firstNonEmpty(config.UI.EditPage, "Edit this page")
+	config.UI.LastUpdated = firstNonEmpty(config.UI.LastUpdated, "Last updated")
+	config.UI.NotFoundTitle = firstNonEmpty(config.UI.NotFoundTitle, "Page not found")
+	config.UI.NotFoundText = firstNonEmpty(config.UI.NotFoundText, "The page you are looking for does not exist or has moved.")
+	config.UI.BackHome = firstNonEmpty(config.UI.BackHome, "Back to home")
+	config.UI.Copy = firstNonEmpty(config.UI.Copy, "Copy")
+	config.UI.Copied = firstNonEmpty(config.UI.Copied, "Copied")
 }
 
 func (config Config) validate() error {
@@ -192,19 +189,6 @@ func (config Config) validate() error {
 	}
 
 	return nil
-}
-
-func defaultsForUI(ui *UIConfig) {
-	ui.SkipToContent = firstNonEmpty(ui.SkipToContent, "Skip to content")
-	ui.Menu = firstNonEmpty(ui.Menu, "Menu")
-	ui.Theme = firstNonEmpty(ui.Theme, "Toggle theme")
-	ui.EditPage = firstNonEmpty(ui.EditPage, "Edit this page")
-	ui.LastUpdated = firstNonEmpty(ui.LastUpdated, "Last updated")
-	ui.NotFoundTitle = firstNonEmpty(ui.NotFoundTitle, "Page not found")
-	ui.NotFoundText = firstNonEmpty(ui.NotFoundText, "The page you are looking for does not exist or has moved.")
-	ui.BackHome = firstNonEmpty(ui.BackHome, "Back to home")
-	ui.Copy = firstNonEmpty(ui.Copy, "Copy")
-	ui.Copied = firstNonEmpty(ui.Copied, "Copied")
 }
 
 func normalizeLevels(levels []int) []int {

@@ -1,24 +1,42 @@
 {
   "title": "DOCS_GO",
-  "description": "A documentation site built with docs-go.",
+  "description": "Documentation built with docs-go.",
   "lang": "en",
-  "edit_link": "https://github.com/fovlin/docs-go/",
   "src_dir": "docs",
   "out_dir": "dist",
   "public_dir": "public",
-  "sidebar_file": "config/sidebar.json",
   "clean_urls": true,
+  "site_url": "",
+  "sidebar_file": "config/sidebar.json",
+  "sitemap": false,
   "logo": "/docs-go.svg",
-  "nav": [
-    { "text": "Guide", "link": "/guide/" }
-  ],
-  "social_links": [
-    { "icon": "github", "link": "https://github.com/fovlin/docs-go", "label": "GitHub" }
-  ],
+  "favicon": "",
+  "appearance": "auto",
+  "nav": [],
+  "social_links": [],
+  "ui": {
+    "skip_to_content": "Skip to content",
+    "menu": "Menu",
+    "page_menu": "Page menu",
+    "theme": "Toggle theme",
+    "edit_page": "Edit this page",
+    "last_updated": "Last updated",
+    "not_found_title": "Page not found",
+    "not_found_text": "The page you are looking for does not exist or has moved.",
+    "back_home": "Back to home",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
   "outline": {
     "label": "On this page",
-    "level": [2, 3]
+    "level": [
+      2,
+      3
+    ]
   },
+  "edit_link": "",
+  "last_updated": true,
   "prev_next": true,
-  "last_updated": true
+  "prev_text": "Previous page",
+  "next_text": "Next page"
 }

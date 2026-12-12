@@ -78,8 +78,7 @@ func (app *App) buildPage() (int, error) {
 			return err
 		}
 
-		err = app.writeOutputFile(page.OutPath, document)
-		if err != nil {
+		if err := app.writeOutputFile(page.OutPath, document); err != nil {
 			return err
 		}
 
