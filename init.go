@@ -2,6 +2,7 @@ package main
 
 import (
 	"embed"
+	"encoding/json"
 	"fmt"
 	"io/fs"
 	"os"
@@ -46,9 +47,6 @@ func runInit(root string, force bool, configName string) error {
 
 		relative := strings.TrimPrefix(current, "scaffold/")
 		target := filepath.Join(root, filepath.FromSlash(relative))
-		if relative == defaultConfigFile {
-			target = configTarget
-		}
 
 		if info, err := os.Stat(target); err == nil && !force {
 			if info.IsDir() {
@@ -78,6 +76,15 @@ func runInit(root string, force bool, configName string) error {
 		return err
 	}
 
+	if err := writeDefaultConfig(configTarget); err != nil {
+		return err
+	}
+	configRelative, err := filepath.Rel(root, configTarget)
+	if err != nil {
+		configRelative = configTarget
+	}
+	created = append(created, filepath.ToSlash(configRelative))
+
 	if err := os.MkdirAll(filepath.Join(root, defaultPublicDir), 0o755); err != nil {
 		return fmt.Errorf("create public: %w", err)
 	}
@@ -87,6 +94,24 @@ func runInit(root string, force bool, configName string) error {
 	}
 	for _, name := range kept {
 		record.Info("  keep    ", name)
+	}
+
+	return nil
+}
+
+func writeDefaultConfig(path string) error {
+	data, err := json.MarshalIndent(defaults(), "", "  ")
+	if err != nil {
+		return fmt.Errorf("encode config: %w", err)
+	}
+	data = append(data, '\n')
+
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return fmt.Errorf("create config directory: %w", err)
+	}
+
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		return fmt.Errorf("write config %s: %w", path, err)
 	}
 
 	return nil

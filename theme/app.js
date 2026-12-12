@@ -3,16 +3,18 @@
 
 	function readBootstrap() {
 		try {
-			return JSON.parse(document.getElementById("docs-bootstrap").textContent);
+			return JSON.parse(document.getElementById("docs-bootstrap").textContent) || {};
 		} catch (error) {
-			return null;
+			return {};
 		}
 	}
 
-	var ui = readBootstrap() || {};
+	var root = document.documentElement;
+	var ui = readBootstrap();
+
+	/* theme ---------------------------------------------------------------- */
 
 	var THEME_KEY = "docs-go-theme";
-	var root = document.documentElement;
 
 	function systemTheme() {
 		if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -20,6 +22,21 @@
 		}
 
 		return "light";
+	}
+
+	function applyThemeColor() {
+		if (!document.body) {
+			return;
+		}
+
+		var meta = document.querySelector('meta[name="theme-color"]');
+		if (!meta) {
+			meta = document.createElement("meta");
+			meta.setAttribute("name", "theme-color");
+			document.head.appendChild(meta);
+		}
+
+		meta.setAttribute("content", getComputedStyle(document.body).backgroundColor);
 	}
 
 	var themeButton = document.getElementById("theme-button");
@@ -41,18 +58,17 @@
 				root.dataset.theme = next;
 			}
 
-			var meta = document.querySelector('meta[name="theme-color"]');
-			if (meta) {
-				meta.setAttribute("content", getComputedStyle(document.body).backgroundColor);
-			}
+			applyThemeColor();
 		});
 	}
 
-	/* mobile sidebar */
+	window.addEventListener("load", applyThemeColor, { once: true });
+
+	/* sidebar -------------------------------------------------------------- */
 
 	var menuButton = document.getElementById("menu-btn");
 	var sidebar = document.getElementById("sidebar");
-	var backdrop = document.getElementById("sidebar-backdrop");
+	var sidebarBackdrop = document.getElementById("sidebar-backdrop");
 
 	function setSidebar(open) {
 		if (!sidebar) {
@@ -65,8 +81,8 @@
 			menuButton.setAttribute("aria-expanded", open ? "true" : "false");
 		}
 
-		if (backdrop) {
-			backdrop.hidden = !open;
+		if (sidebarBackdrop) {
+			sidebarBackdrop.hidden = !open;
 		}
 
 		if (!open && sidebar.contains(document.activeElement) && menuButton) {
@@ -80,8 +96,8 @@
 		});
 	}
 
-	if (backdrop) {
-		backdrop.addEventListener("click", function () {
+	if (sidebarBackdrop) {
+		sidebarBackdrop.addEventListener("click", function () {
 			setSidebar(false);
 		});
 	}
@@ -101,7 +117,7 @@
 		}
 	});
 
-	/* collapsible sidebar groups */
+	/* collapsible sidebar groups ------------------------------------------- */
 
 	document.querySelectorAll(".sidebar-group-row").forEach(function (row) {
 		var group = row.closest(".sidebar-group");
@@ -131,7 +147,7 @@
 		});
 	});
 
-	/* responsive page menu */
+	/* page menu ------------------------------------------------------------ */
 
 	var pageMenuButton = document.getElementById("page-menu-btn");
 	var pageMenu = document.getElementById("page-menu");
@@ -184,7 +200,7 @@
 		});
 	}
 
-	/* copy code */
+	/* copy code ------------------------------------------------------------ */
 
 	var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 	var CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>';
@@ -232,33 +248,35 @@
 		button.setAttribute("aria-label", label);
 	}
 
-	document.querySelectorAll(".code-block").forEach(function (block) {
-		var pre = block.querySelector("pre");
-		if (!pre) {
-			return;
-		}
+	function addCopyButtons() {
+		document.querySelectorAll(".code-block").forEach(function (block) {
+			var pre = block.querySelector("pre");
+			if (!pre) {
+				return;
+			}
 
-		var button = document.createElement("button");
-		button.type = "button";
-		button.className = "copy-btn";
-		setCopyState(button, false);
+			var button = document.createElement("button");
+			button.type = "button";
+			button.className = "copy-btn";
+			setCopyState(button, false);
 
-		button.addEventListener("click", function () {
-			copyText(pre.innerText).then(function () {
-				setCopyState(button, true);
+			button.addEventListener("click", function () {
+				copyText(pre.innerText).then(function () {
+					setCopyState(button, true);
 
-				window.setTimeout(function () {
-					setCopyState(button, false);
-				}, 1600);
-			}).catch(function () {
-				/* ignore */
+					window.setTimeout(function () {
+						setCopyState(button, false);
+					}, 1600);
+				}).catch(function () {
+					/* ignore */
+				});
 			});
+
+			block.appendChild(button);
 		});
+	}
 
-		block.appendChild(button);
-	});
-
-	/* external links in the document */
+	/* external links ------------------------------------------------------- */
 
 	document.querySelectorAll(".doc a[href]").forEach(function (link) {
 		var href = link.getAttribute("href");
@@ -279,7 +297,7 @@
 		}
 	});
 
-	/* outline scrollspy */
+	/* outline scrollspy ---------------------------------------------------- */
 
 	var outlineLinks = Array.from(document.querySelectorAll(".outline-list a"));
 	var outlineEntries = [];
@@ -350,6 +368,8 @@
 		updateOutline();
 	}
 
+	/* keyboard ------------------------------------------------------------- */
+
 	document.addEventListener("keydown", function (event) {
 		if (event.key !== "Escape") {
 			return;
@@ -365,5 +385,9 @@
 			setSidebar(false);
 		}
 	});
+
+	/* initialisation ------------------------------------------------------- */
+
+	addCopyButtons();
 
 })();

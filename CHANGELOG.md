@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Rebuilt the default theme around neutral black-and-white surfaces and system sans-serif type with a blue theme colour and matching link colour.
+- Added a page menu icon that is distinct from the mobile sidebar button.
+- Added the `ui.page_menu` label.
+- `init` now writes the complete default configuration, including every documented field.
+- Tables now fill the content width and scroll horizontally on narrow screens.
+
 ## 1.1.0
 
 - Markdown containers close only at block boundaries, so fences and nested containers inside list items are preserved; an indented closing `:::` that belongs to list content is text.

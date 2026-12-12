@@ -190,7 +190,7 @@ func sidebarHTML(page *RenderState) string {
 				class += " active"
 			}
 
-			fmt.Fprintf(&b, "<li class=\"mobile-nav-entry\"><a class=\"%s\" href=\"%s\"", class, escapeHTML(link.Href))
+			fmt.Fprintf(&b, "<li><a class=\"%s\" href=\"%s\"", class, escapeHTML(link.Href))
 			fmt.Fprintf(&b, ">%s</a></li>", escapeHTML(link.Text))
 		}
 
@@ -208,13 +208,11 @@ func sidebarItems(nodes []*SidebarNode) string {
 	b.WriteString("<ul class=\"sidebar-list\">")
 
 	for _, node := range nodes {
-		entryClass := "sidebar-entry"
 		active := ""
 		if node.Active {
-			entryClass += " is-active"
 			active = " active"
 		}
-		fmt.Fprintf(&b, "<li class=\"%s\">", entryClass)
+		b.WriteString("<li>")
 
 		if len(node.Items) == 0 {
 			fmt.Fprintf(&b, "<a class=\"sidebar-link%s\" href=\"%s\"><span>%s</span></a></li>", active, escapeHTML(node.Href), escapeHTML(node.Text))
@@ -311,7 +309,7 @@ func pageMenuButton(page *RenderState) string {
 		return ""
 	}
 
-	return "<button class=\"icon-btn page-menu-btn\" id=\"page-menu-btn\" type=\"button\" aria-label=\"Page menu\" aria-expanded=\"false\" aria-controls=\"page-menu\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg></button>"
+	return fmt.Sprintf("<button class=\"icon-btn page-menu-btn\" id=\"page-menu-btn\" type=\"button\" aria-label=\"%s\" aria-expanded=\"false\" aria-controls=\"page-menu\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M9 6h11M9 12h11M9 18h11\"/><circle cx=\"4.5\" cy=\"6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.5\" cy=\"12\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.5\" cy=\"18\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg></button>", escapeHTML(page.UI.PageMenu))
 }
 
 func pageMenu(page *RenderState) string {

@@ -4,7 +4,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="color-scheme" content="dark light">
+	<meta name="color-scheme" content="light dark">
 	<meta name="generator" content="docs-go v{{ @Version }}">
 	<title>{{ @Title }}</title>
 	<meta name="description" content="{{ @Description }}">
@@ -22,11 +22,14 @@
 	<div class="app">
 		<header class="topbar">
 			<div class="topbar-inner">
-				{{ @MenuButton }} {{ @Brand }} <nav class="nav" aria-label="Main">
-					{{ @Nav }} </nav>
+				{{ @MenuButton }} {{ @Brand }}
+				<nav class="nav" aria-label="Main">
+					{{ @Nav }}
+				</nav>
 				<div class="topbar-actions">
 					<div class="social-links">
-						{{ @SocialLinks }} </div>
+						{{ @SocialLinks }}
+					</div>
 					<button class="icon-btn theme-btn" id="theme-button" type="button" aria-label="{{ @ThemeLabel }}"
 						title="{{ @ThemeLabel }}">
 						<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
