@@ -176,7 +176,7 @@ func sidebarHTML(page *RenderState) string {
 	fmt.Fprintf(&b, "<aside class=\"%s\" id=\"sidebar\"><div class=\"sidebar-inner\">", class)
 
 	if len(page.Sidebar) > 0 {
-		b.WriteString("<nav class=\"sidebar-nav\" aria-label=\"Sidebar\">")
+		b.WriteString("<nav aria-label=\"Sidebar\">")
 		b.WriteString(sidebarItems(page.Sidebar))
 		b.WriteString("</nav>")
 	}
@@ -265,10 +265,10 @@ func prevNext(page *RenderState) string {
 	var b strings.Builder
 	b.WriteString("<nav class=\"prev-next\" aria-label=\"Pages\">")
 	if page.Prev != nil {
-		fmt.Fprintf(&b, "<a class=\"prev-next-link prev\" href=\"%s\"><span class=\"prev-next-label\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 12H5M11 6l-6 6 6 6\"/></svg>%s</span><span class=\"prev-next-title\">%s</span></a>", escapeHTML(page.Prev.Href), escapeHTML(page.PrevText), escapeHTML(page.Prev.Text))
+		fmt.Fprintf(&b, "<a class=\"prev-next-link\" href=\"%s\"><span class=\"prev-next-label\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 12H5M11 6l-6 6 6 6\"/></svg>%s</span><span class=\"prev-next-title\">%s</span></a>", escapeHTML(page.Prev.Href), escapeHTML(page.PrevText), escapeHTML(page.Prev.Text))
 	}
 	if page.Next != nil && page.Prev == nil {
-		b.WriteString("<span class=\"prev-next-placeholder\" aria-hidden=\"true\"></span>")
+		b.WriteString("<span aria-hidden=\"true\"></span>")
 	}
 	if page.Next != nil {
 		fmt.Fprintf(&b, "<a class=\"prev-next-link next\" href=\"%s\"><span class=\"prev-next-label\">%s<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span><span class=\"prev-next-title\">%s</span></a>", escapeHTML(page.Next.Href), escapeHTML(page.NextText), escapeHTML(page.Next.Text))
@@ -285,7 +285,7 @@ func outlineList(page *RenderState) string {
 	var b strings.Builder
 	b.WriteString("<ul class=\"outline-list\">")
 	for _, heading := range page.Outline {
-		fmt.Fprintf(&b, "<li class=\"outline-item outline-level-%d\"><a href=\"#%s\">%s</a></li>", heading.Level, escapeHTML(heading.ID), escapeHTML(heading.Text))
+		fmt.Fprintf(&b, "<li class=\"outline-level-%d\"><a href=\"#%s\">%s</a></li>", heading.Level, escapeHTML(heading.ID), escapeHTML(heading.Text))
 	}
 	b.WriteString("</ul>")
 	return b.String()

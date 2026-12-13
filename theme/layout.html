@@ -55,9 +55,12 @@
 			{{ @Sidebar }}
 			<main class="main" id="main-content">
 				<div class="{{ @ContentGridClass }}">
-					<article class="doc">
-						{{ @PageBody }} {{ @DocMeta }} {{ @PrevNext }}
-					</article>
+					<div>
+						<article class="doc">
+							{{ @PageBody }}
+						</article>
+						{{ @DocMeta }} {{ @PrevNext }}
+					</div>
 					{{ @Outline }}
 				</div>
 			</main>
