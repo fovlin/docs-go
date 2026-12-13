@@ -17,8 +17,8 @@
 	--ink-2: light-dark(#3f3f3f, #cfcfcf);
 	--ink-3: light-dark(#6f6f6f, #8f8f8f);
 
-	--accent: #004f8f;
-	--accent-text: light-dark(#006fcf, #4fafff);
+	--accent: #00488f;
+	--accent-text: light-dark(#0068cf, #4fafff);
 	--accent-hover: #003f73;
 	--on-accent: #ffffff;
 
