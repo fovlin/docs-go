@@ -671,11 +671,6 @@ svg {
 	margin: 1em 0;
 }
 
-.doc > h1:first-child + p {
-	color: var(--ink-2);
-	font-size: 17.5px;
-}
-
 .doc a {
 	color: var(--accent-text);
 	text-decoration: none;
@@ -1370,10 +1365,6 @@ svg {
 
 	.doc h3 {
 		font-size: 18px;
-	}
-
-	.doc > h1:first-child + p {
-		font-size: 16px;
 	}
 
 	.doc table {
