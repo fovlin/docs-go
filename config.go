@@ -29,6 +29,7 @@ type Config struct {
 	SrcDir    string `json:"src_dir"`
 	OutDir    string `json:"out_dir"`
 	PublicDir string `json:"public_dir"`
+	ThemeCSS  string `json:"theme_css"`
 
 	CleanURLs   bool   `json:"clean_urls"`
 	SiteURL     string `json:"site_url"`
@@ -139,6 +140,7 @@ func (config *Config) applyDefaults() {
 	config.Logo = firstNonEmpty(config.Logo, defaultLogoFile)
 
 	config.SiteURL = strings.TrimSpace(config.SiteURL)
+	config.ThemeCSS = strings.TrimSpace(config.ThemeCSS)
 	config.Logo = strings.TrimSpace(config.Logo)
 	config.Favicon = strings.TrimSpace(config.Favicon)
 	config.EditLink = strings.TrimSpace(config.EditLink)

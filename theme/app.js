@@ -16,12 +16,43 @@
 
 	var THEME_KEY = "docs-go-theme";
 
+	function storedTheme() {
+		try {
+			var value = localStorage.getItem(THEME_KEY);
+			if (value === "light" || value === "dark" || value === "system") {
+				return value;
+			}
+		} catch (error) {
+			/* ignore */
+		}
+
+		return "";
+	}
+
 	function systemTheme() {
 		if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
 			return "dark";
 		}
 
 		return "light";
+	}
+
+	function applyPreferredTheme() {
+		var stored = storedTheme();
+		var appearance = root.getAttribute("data-appearance") || "auto";
+		var theme = "";
+
+		if (stored === "light" || stored === "dark") {
+			theme = stored;
+		} else if (stored !== "system" && (appearance === "light" || appearance === "dark")) {
+			theme = appearance;
+		}
+
+		if (theme) {
+			root.dataset.theme = theme;
+		} else {
+			delete root.dataset.theme;
+		}
 	}
 
 	function applyThemeColor() {
@@ -37,6 +68,11 @@
 		}
 
 		meta.setAttribute("content", getComputedStyle(document.body).backgroundColor);
+	}
+
+	function updateTheme() {
+		applyPreferredTheme();
+		applyThemeColor();
 	}
 
 	var themeButton = document.getElementById("theme-button");
@@ -64,6 +100,16 @@
 
 	window.addEventListener("load", applyThemeColor, { once: true });
 
+	if (window.matchMedia) {
+		window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", updateTheme);
+	}
+
+	window.addEventListener("storage", function (event) {
+		if (event.key === null || event.key === THEME_KEY) {
+			updateTheme();
+		}
+	});
+
 	/* sidebar -------------------------------------------------------------- */
 
 	var menuButton = document.getElementById("menu-btn");
@@ -85,7 +131,7 @@
 			sidebarBackdrop.hidden = !open;
 		}
 
-		if (!open && sidebar.contains(document.activeElement) && menuButton) {
+		if (!open && menuButton && (document.activeElement === document.body || sidebar.contains(document.activeElement))) {
 			menuButton.focus();
 		}
 	}
@@ -260,11 +306,13 @@
 			button.className = "copy-btn";
 			setCopyState(button, false);
 
+			var resetTimer = null;
 			button.addEventListener("click", function () {
-				copyText(pre.innerText).then(function () {
+				copyText(pre.textContent).then(function () {
+					window.clearTimeout(resetTimer);
 					setCopyState(button, true);
 
-					window.setTimeout(function () {
+					resetTimer = window.setTimeout(function () {
 						setCopyState(button, false);
 					}, 1600);
 				}).catch(function () {
@@ -293,7 +341,11 @@
 
 		if ((url.protocol === "http:" || url.protocol === "https:") && url.origin !== window.location.origin) {
 			link.target = "_blank";
-			link.rel = "noopener noreferrer";
+			["noopener", "noreferrer"].forEach(function (token) {
+				if ((" " + link.rel + " ").indexOf(" " + token + " ") === -1) {
+					link.rel = (link.rel ? link.rel + " " : "") + token;
+				}
+			});
 		}
 	});
 
@@ -301,7 +353,7 @@
 
 	var outlineLinks = Array.from(document.querySelectorAll(".outline-list a"));
 	var outlineEntries = [];
-	var outlineByID = {};
+	var outlineByID = Object.create(null);
 
 	outlineLinks.forEach(function (link) {
 		var href = link.getAttribute("href") || "";
@@ -332,15 +384,15 @@
 
 	if (outlineEntries.length > 0) {
 		var topbar = document.querySelector(".topbar");
-		var outlineCutoff = topbar ? topbar.getBoundingClientRect().height + 24 : 80;
 		var ticking = false;
 
 		function updateOutline() {
 			ticking = false;
+			var cutoff = topbar ? topbar.getBoundingClientRect().height + 24 : 80;
 			var active = outlineEntries[0];
 
 			for (var index = 0; index < outlineEntries.length; index += 1) {
-				if (outlineEntries[index].heading.getBoundingClientRect().top <= outlineCutoff) {
+				if (outlineEntries[index].heading.getBoundingClientRect().top <= cutoff) {
 					active = outlineEntries[index];
 				} else {
 					break;

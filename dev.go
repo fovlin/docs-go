@@ -32,6 +32,7 @@ type devStamps struct {
 	config  string
 	sidebar string
 	src     string
+	theme   string
 }
 
 func runDev(app *App, addr string, port int) error {
@@ -46,13 +47,19 @@ func newDev(app *App, configFile, srcFlag, outFlag string) *Dev {
 		outFlag:    outFlag,
 	}
 	dev.app.Store(app)
-	dev.stamps.Store(&devStamps{
+	stamps := appStamps(app)
+	dev.stamps.Store(&stamps)
+
+	return dev
+}
+
+func appStamps(app *App) devStamps {
+	return devStamps{
 		config:  fileStamp(app.ConfigPath),
 		sidebar: fileStamp(app.SidebarPath),
 		src:     fileStamp(app.SrcDir),
-	})
-
-	return dev
+		theme:   fileStamp(app.ThemeCSSPath),
+	}
 }
 
 func (dev *Dev) run(addr string, port int) error {
@@ -83,11 +90,7 @@ func (dev *Dev) snapshot() *App {
 		return nil
 	}
 
-	stamps := dev.stamps.Load()
-	configStamp := fileStamp(app.ConfigPath)
-	sidebarStamp := fileStamp(app.SidebarPath)
-	srcStamp := fileStamp(app.SrcDir)
-	if stamps != nil && configStamp == stamps.config && sidebarStamp == stamps.sidebar && srcStamp == stamps.src {
+	if stamps := dev.stamps.Load(); stamps != nil && *stamps == appStamps(app) {
 		return app
 	}
 
@@ -99,27 +102,21 @@ func (dev *Dev) snapshot() *App {
 		return nil
 	}
 
-	stamps = dev.stamps.Load()
-	configStamp = fileStamp(app.ConfigPath)
-	sidebarStamp = fileStamp(app.SidebarPath)
-	srcStamp = fileStamp(app.SrcDir)
-	if stamps != nil && configStamp == stamps.config && sidebarStamp == stamps.sidebar && srcStamp == stamps.src {
+	if stamps := dev.stamps.Load(); stamps != nil && *stamps == appStamps(app) {
 		return app
 	}
 
+	stamps := appStamps(app)
 	reloaded, err := LoadApp(dev.root, dev.configFile, dev.srcFlag, dev.outFlag)
 	if err != nil {
 		record.Info(fmt.Sprintf("reload: %v", err))
-		dev.stamps.Store(&devStamps{config: configStamp, sidebar: sidebarStamp, src: srcStamp})
+		dev.stamps.Store(&stamps)
 		return app
 	}
 
 	dev.app.Store(reloaded)
-	dev.stamps.Store(&devStamps{
-		config:  fileStamp(reloaded.ConfigPath),
-		sidebar: fileStamp(reloaded.SidebarPath),
-		src:     fileStamp(reloaded.SrcDir),
-	})
+	stamps = appStamps(reloaded)
+	dev.stamps.Store(&stamps)
 
 	return reloaded
 }
@@ -160,7 +157,7 @@ func (app *App) serveDev(w http.ResponseWriter, r *http.Request) {
 		serveBytes(w, r, "favicon.ico", app.Favicon)
 		return
 	case strings.HasPrefix(sitePath, "/assets/"):
-		serveThemeAsset(w, r, strings.TrimPrefix(sitePath, "/assets/"))
+		app.serveThemeAsset(w, r, strings.TrimPrefix(sitePath, "/assets/"))
 		return
 	case sitePath == "/sitemap.xml" && app.Sitemap:
 		document, err := app.sitemapBytes()
@@ -194,9 +191,14 @@ func fileStamp(name string) string {
 	return fmt.Sprintf("%d:%d", info.ModTime().UnixNano(), info.Size())
 }
 
-func serveThemeAsset(w http.ResponseWriter, r *http.Request, name string) {
+func (app *App) serveThemeAsset(w http.ResponseWriter, r *http.Request, name string) {
 	if strings.Contains(name, "/") || name == "" {
 		http.NotFound(w, r)
+		return
+	}
+
+	if name == "theme.css" && app.ThemeCSSPath != "" {
+		serveBytes(w, r, name, app.ThemeCSS)
 		return
 	}
 

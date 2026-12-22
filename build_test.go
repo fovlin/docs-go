@@ -354,3 +354,41 @@ func TestLayoutBuild(t *testing.T) {
 		t.Fatal("except: love_you, recive:", list[3].name)
 	}
 }
+
+func TestBuildCustomThemeCSS(t *testing.T) {
+	root := t.TempDir()
+	writeTestProject(t, root)
+	writeFile(t, filepath.Join(root, "config", "docs.json"), `{"title": "Test docs", "clean_urls": true, "theme_css": "theme.css"}`)
+	writeFile(t, filepath.Join(root, "theme.css"), ":root { --bg: #123456; }\n")
+	app := loadTestProject(t, root)
+
+	if err := runBuild(app); err != nil {
+		t.Fatal(err)
+	}
+
+	if css := readFile(t, filepath.Join(root, "dist", "assets", "theme.css")); !strings.Contains(css, "#123456") {
+		t.Fatalf("custom theme was not copied: %q", css)
+	}
+
+	page := readFile(t, filepath.Join(root, "dist", "index.html"))
+	styleAt := strings.Index(page, `href="/assets/style.css?v=`)
+	themeAt := strings.Index(page, `href="/assets/theme.css?v=`)
+	if styleAt < 0 || themeAt < styleAt {
+		t.Fatalf("custom theme link is missing or not after the default stylesheet: %q", page)
+	}
+
+	writeFile(t, filepath.Join(root, "theme.css"), ":root { --bg: #654321; }\n")
+	if updated := loadTestProject(t, root); updated.AssetVersion == app.AssetVersion {
+		t.Fatal("asset version did not include the custom theme")
+	}
+}
+
+func TestMissingThemeCSS(t *testing.T) {
+	root := t.TempDir()
+	writeTestProject(t, root)
+	writeFile(t, filepath.Join(root, "config", "docs.json"), `{"title": "Test docs", "theme_css": "missing.css"}`)
+
+	if _, err := LoadApp(root, "config/docs.json", "", ""); err == nil || !strings.Contains(err.Error(), "theme css") {
+		t.Fatalf("expected theme css error, got %v", err)
+	}
+}

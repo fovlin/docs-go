@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added the `theme_css` option to load a project CSS file after the built-in theme in both `build` and `dev`.
+- Fixed the 404 page button colours by lowering the prose link selector specificity.
+- Simplified theme bootstrap and listeners, made copy buttons usable on touch devices, and fixed outline edge cases.
 - Rebuilt the default theme around neutral black-and-white surfaces and system sans-serif type with a blue theme colour and matching link colour.
 - Added a page menu icon that is distinct from the mobile sidebar button.
 - Added the `ui.page_menu` label.

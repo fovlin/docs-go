@@ -17,6 +17,7 @@ Every field is optional. Paths are resolved against the project directory; absol
   "src_dir": "docs",
   "out_dir": "dist",
   "public_dir": "public",
+  "theme_css": "theme.css",
   "clean_urls": true,
   "sidebar_file": "config/sidebar.json",
   "site_url": "https://example.com/docs",
@@ -51,10 +52,24 @@ Every field is optional. Paths are resolved against the project directory; absol
 | `src_dir` | `docs` | Markdown and asset source directory. |
 | `out_dir` | `dist` | Build output directory. |
 | `public_dir` | `public` | Files copied to the output root. |
+| `theme_css` | empty | CSS file loaded after the built-in theme stylesheet. Paths resolve against the project directory. `build` writes it to `assets/theme.css`; `dev` serves it from source. |
 | `clean_urls` | `true` | Write non-index pages as `<name>/index.html` and drop the extension from page URLs. With `false` pages are written as `<name>.html` and linked by that file name. An index page uses the directory URL `/dir` in both cases. |
 | `sidebar_file` | `config/sidebar.json` | Sidebar file. |
 | `site_url` | empty | Absolute site address, used for canonical links and the sitemap. Must start with `http://` or `https://`. |
 | `sitemap` | `false` | Write `sitemap.xml`. Requires `site_url`. |
+
+### Theme
+
+`theme_css` keeps the default theme embedded in the binary and layers a project stylesheet on top of it. The built-in theme defines its palette and metrics as `:root` variables in `assets/style.css`; override them in the custom file:
+
+~~~css
+:root {
+  --bg: url("./bg.webp") center / cover no-repeat;
+  --surface: light-dark(rgba(239, 239, 239, 0.78), rgba(31, 31, 31, 0.72));
+}
+~~~
+
+Place extra images and fonts under `public_dir`, such as `public/assets/bg.webp`; relative URLs in the custom theme resolve against `/assets/`.
 
 ### Header
 

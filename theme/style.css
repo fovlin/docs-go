@@ -32,10 +32,10 @@
 	--row-alt: light-dark(rgba(0, 0, 0, 0.018), rgba(255, 255, 255, 0.025));
 	--shadow: 0 20px 50px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5));
 
-	--code-bg: light-dark(#efefef, #1f1f1f);
+	--code-bg: var(--surface);
 	--code-ink: light-dark(#1f1f1f, #e8e8e8);
 	--code-muted: light-dark(#4f4f4f, #afafaf);
-	--code-block-border: light-dark(#cfcfcf, #3f3f3f);
+	--code-block-border: var(--line-strong);
 
 	--font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 	--mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Code", "Liberation Mono", Consolas, monospace;
@@ -375,17 +375,6 @@ svg {
 	border-top: 1px solid var(--line);
 }
 
-.page-menu-title {
-	display: block;
-	padding: 2px 0;
-	color: var(--ink-2);
-	font-size: 11px;
-	font-weight: 600;
-	letter-spacing: 0.06em;
-	text-decoration: none;
-	text-transform: uppercase;
-}
-
 .page-menu-social {
 	display: flex;
 	justify-content: center;
@@ -470,8 +459,10 @@ svg {
 }
 
 .sidebar-link span {
+	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .sidebar-link:hover {
@@ -517,10 +508,6 @@ svg {
 	text-decoration: none;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-}
-
-.sidebar-group-label {
-	cursor: inherit;
 }
 
 .sidebar-group-link.active {
@@ -651,13 +638,13 @@ svg {
 	margin: 1em 0;
 }
 
-.doc a {
+:where(.doc) a {
 	color: var(--accent-text);
 	text-decoration: none;
 	text-underline-offset: 3px;
 }
 
-.doc a:hover:not(.header-anchor) {
+.doc a:hover:not(.btn):not(.header-anchor) {
 	text-decoration: underline;
 }
 
@@ -853,6 +840,13 @@ svg {
 	color: var(--success);
 }
 
+@media (hover: none) {
+	.copy-btn {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
 /* ==========================================================================
    containers
    ========================================================================== */
@@ -910,6 +904,7 @@ svg {
 .custom-block.details {
 	padding: 0 0 2px;
 	border-left-color: var(--line);
+	overflow: hidden;
 }
 
 .custom-block.details > summary {
@@ -943,6 +938,7 @@ svg {
 	scrollbar-width: thin;
 }
 
+.page-menu-title,
 .outline-title {
 	display: block;
 	padding: 2px 0;
@@ -952,6 +948,10 @@ svg {
 	letter-spacing: 0.06em;
 	text-decoration: none;
 	text-transform: uppercase;
+}
+
+.page-menu-title {
+	color: var(--ink-2);
 }
 
 .outline-title:hover {
@@ -1241,9 +1241,6 @@ svg {
 
 	.mobile-nav {
 		display: block;
-		margin: 0;
-		padding: 0;
-		border: 0;
 	}
 
 	.sidebar-inner > .mobile-nav:not(:first-child) {
@@ -1406,7 +1403,9 @@ svg {
 		color: #000;
 	}
 
-	a {
+	a,
+	.btn,
+	.btn-primary {
 		color: inherit;
 		text-decoration: underline;
 	}

@@ -72,6 +72,7 @@ my-docs/
       getting-started.md
       configuration.md
   public/                copied to the root of the output
+  theme.css              optional custom theme (theme_css)
   dist/                  generated
 ~~~
 
@@ -101,6 +102,25 @@ Links are not validated. `config/docs.json` and `config/sidebar.json` links are 
 ## Configuration
 
 A site uses two files: `config/docs.json` for settings and `config/sidebar.json` for navigation. Every field is optional. See [docs/guide/configuration.md](docs/guide/configuration.md) for the full reference.
+
+## Theme
+
+The default theme stays embedded in the binary. Set `theme_css` in `config/docs.json` to a CSS file to load it after the built-in stylesheet:
+
+~~~json
+"theme_css": "theme.css"
+~~~
+
+`build` copies it to `assets/theme.css`; `dev` serves it from source. The built-in theme keeps its colours and metrics as `:root` variables. Override them in the custom file, for example:
+
+~~~css
+:root {
+	--bg: url("./bg.webp") center / cover no-repeat;
+	--surface: light-dark(rgba(239, 239, 239, 0.78), rgba(31, 31, 31, 0.72));
+}
+~~~
+
+Put extra images and fonts under `public_dir`, such as `public/assets/bg.webp`; relative URLs in the custom theme resolve against `/assets/`.
 
 ## Markdown
 

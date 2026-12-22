@@ -95,6 +95,9 @@ func (app *App) fillPageChrome(state *RenderState) {
 	state.Appearance = app.Appearance
 	state.HomeURL = escapePath("/")
 	state.StyleURL = escapePath("/assets/style.css") + "?v=" + app.AssetVersion
+	if app.ThemeCSSPath != "" {
+		state.ThemeURL = escapePath("/assets/theme.css") + "?v=" + app.AssetVersion
+	}
 	state.InitURL = escapePath("/assets/init.js") + "?v=" + app.AssetVersion
 	state.AppURL = escapePath("/assets/app.js") + "?v=" + app.AssetVersion
 	state.FaviconURL = escapePath("/favicon.ico") + "?v=" + app.AssetVersion

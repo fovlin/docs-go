@@ -81,6 +81,7 @@ func layoutValues(page *RenderState) map[string]string {
 		"SiteTitle":        escapeHTML(page.Config.Title),
 		"InitURL":          escapeHTML(page.InitURL),
 		"StyleURL":         escapeHTML(page.StyleURL),
+		"ThemeLink":        themeLink(page),
 		"AppURL":           escapeHTML(page.AppURL),
 		"Bootstrap":        page.Bootstrap,
 		"SkipToContent":    escapeHTML(page.UI.SkipToContent),
@@ -99,6 +100,14 @@ func layoutValues(page *RenderState) map[string]string {
 		"PrevNext":         prevNext(page),
 		"Outline":          outlineHTML(page),
 	}
+}
+
+func themeLink(page *RenderState) string {
+	if page.ThemeURL == "" {
+		return ""
+	}
+
+	return fmt.Sprintf("<link rel=\"stylesheet\" href=\"%s\">", escapeHTML(page.ThemeURL))
 }
 
 func headExtra(page *RenderState) string {

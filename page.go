@@ -50,6 +50,7 @@ type RenderState struct {
 	Appearance string
 	HomeURL    string
 	StyleURL   string
+	ThemeURL   string
 	InitURL    string
 	AppURL     string
 	FaviconURL string

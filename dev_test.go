@@ -159,3 +159,32 @@ func tempProject(t *testing.T) string {
 
 	return root
 }
+
+func TestDevCustomThemeCSS(t *testing.T) {
+	root := t.TempDir()
+	writeTestProject(t, root)
+	writeFile(t, filepath.Join(root, "config", "docs.json"), `{"title": "Test docs", "clean_urls": true, "theme_css": "theme.css"}`)
+	writeFile(t, filepath.Join(root, "theme.css"), ":root { --bg: #123456; }\n")
+	app := loadTestProject(t, root)
+	dev := newDev(app, "config/docs.json", "", "")
+
+	response := devGet(t, dev, "/assets/theme.css")
+	if response.Code != http.StatusOK || !strings.Contains(response.Body.String(), "#123456") {
+		t.Fatalf("custom theme response = %d %q", response.Code, response.Body.String())
+	}
+	if page := devGet(t, dev, "/").Body.String(); !strings.Contains(page, `href="/assets/theme.css?v=`) {
+		t.Fatalf("page does not link the custom theme: %q", page)
+	}
+
+	writeFile(t, filepath.Join(root, "theme.css"), ":root { --bg: #654321; --accent: #abcdef; }\n")
+	reloaded := dev.snapshot()
+	if reloaded == app || reloaded.AssetVersion == app.AssetVersion {
+		t.Fatal("dev did not reload the custom theme")
+	}
+	if response := devGet(t, dev, "/assets/theme.css"); !strings.Contains(response.Body.String(), "#654321") {
+		t.Fatalf("dev served stale theme: %q", response.Body.String())
+	}
+	if page := devGet(t, dev, "/").Body.String(); !strings.Contains(page, "/assets/theme.css?v="+reloaded.AssetVersion) {
+		t.Fatalf("page did not use the updated theme version: %q", page)
+	}
+}

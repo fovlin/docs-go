@@ -5,17 +5,19 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 type App struct {
 	Config
 
-	Root        string
-	SrcDir      string
-	OutDir      string
-	PublicDir   string
-	ConfigPath  string
-	SidebarPath string
+	Root         string
+	SrcDir       string
+	OutDir       string
+	PublicDir    string
+	ConfigPath   string
+	SidebarPath  string
+	ThemeCSSPath string
 
 	Sidebar *SidebarConfig
 
@@ -24,6 +26,7 @@ type App struct {
 
 	Layout       []layoutPart
 	Favicon      []byte
+	ThemeCSS     []byte
 	AssetVersion string
 	Bootstrap    string
 }
@@ -41,19 +44,14 @@ func LoadApp(projectRoot, configFile, srcFlag, outFlag string) (*App, error) {
 	applyConfigOverrides(&loaded, srcFlag, outFlag)
 
 	app := &App{
-		Config:      loaded,
-		Root:        root,
-		ConfigPath:  path,
-		SrcDir:      fmtConfigPath(loaded.SrcDir),
-		OutDir:      fmtConfigPath(loaded.OutDir),
-		PublicDir:   fmtConfigPath(loaded.PublicDir),
-		SidebarPath: fmtConfigPath(loaded.SidebarFile),
-	}
-
-	for _, dir := range []*string{&app.SrcDir, &app.OutDir, &app.PublicDir, &app.SidebarPath} {
-		if !filepath.IsAbs(*dir) {
-			*dir = filepath.Join(root, *dir)
-		}
+		Config:       loaded,
+		Root:         root,
+		ConfigPath:   path,
+		SrcDir:       projectPath(root, loaded.SrcDir),
+		OutDir:       projectPath(root, loaded.OutDir),
+		PublicDir:    projectPath(root, loaded.PublicDir),
+		SidebarPath:  projectPath(root, loaded.SidebarFile),
+		ThemeCSSPath: projectPath(root, loaded.ThemeCSS),
 	}
 
 	info, err := os.Stat(app.SrcDir)
@@ -79,6 +77,14 @@ func LoadApp(projectRoot, configFile, srcFlag, outFlag string) (*App, error) {
 	if err != nil {
 		return nil, fmt.Errorf("read theme favicon: %w", err)
 	}
+
+	if app.ThemeCSSPath != "" {
+		app.ThemeCSS, err = os.ReadFile(app.ThemeCSSPath)
+		if err != nil {
+			return nil, fmt.Errorf("read theme css: %w", err)
+		}
+	}
+
 	app.AssetVersion = app.themeVersion()
 
 	payload, err := json.Marshal(app.UI)
@@ -91,4 +97,18 @@ func LoadApp(projectRoot, configFile, srcFlag, outFlag string) (*App, error) {
 	app.SidebarTrees = app.resolveSidebarTrees()
 
 	return app, nil
+}
+
+func projectPath(root, value string) string {
+	value = strings.TrimSpace(value)
+	if value == "" {
+		return ""
+	}
+
+	resolved := fmtConfigPath(value)
+	if filepath.IsAbs(resolved) {
+		return resolved
+	}
+
+	return filepath.Join(root, resolved)
 }

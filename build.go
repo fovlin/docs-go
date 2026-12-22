@@ -169,6 +169,12 @@ func (app *App) writeThemeAssets() error {
 		}
 	}
 
+	if app.ThemeCSSPath != "" {
+		if err := os.WriteFile(filepath.Join(assets, "theme.css"), app.ThemeCSS, 0o644); err != nil {
+			return fmt.Errorf("write theme asset theme.css: %w", err)
+		}
+	}
+
 	return nil
 }
 
@@ -178,6 +184,7 @@ func (app *App) themeVersion() string {
 		data, _ := themeFS.ReadFile("theme/" + name)
 		hash.Write(data)
 	}
+	hash.Write(app.ThemeCSS)
 	hash.Write(app.Favicon)
 
 	return hex.EncodeToString(hash.Sum(nil))[:8]
