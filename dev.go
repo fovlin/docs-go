@@ -202,7 +202,7 @@ func (app *App) serveThemeAsset(w http.ResponseWriter, r *http.Request, name str
 		return
 	}
 
-	data, err := themeFS.ReadFile("theme/" + name)
+	data, err := assetsFS.ReadFile("web/" + name)
 	if err != nil {
 		http.NotFound(w, r)
 		return

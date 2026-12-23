@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Copy buttons now use the Clipboard API instead of the deprecated `document.execCommand`.
+- `init` now creates `theme/theme.css` with the built-in theme variables and sets `theme_css` to it.
+- Renamed the embedded built-in theme directory from `theme` to `web` to keep it distinct from project themes.
 - Added the `theme_css` option to load a project CSS file after the built-in theme in both `build` and `dev`.
 - Fixed the 404 page button colours by lowering the prose link selector specificity.
 - Simplified theme bootstrap and listeners, made copy buttons usable on touch devices, and fixed outline edge cases.

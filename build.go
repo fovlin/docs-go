@@ -159,7 +159,7 @@ func (app *App) writeThemeAssets() error {
 	}
 
 	for _, name := range []string{"style.css", "app.js", "init.js"} {
-		data, err := themeFS.ReadFile("theme/" + name)
+		data, err := assetsFS.ReadFile("web/" + name)
 		if err != nil {
 			return fmt.Errorf("read theme asset %s: %w", name, err)
 		}
@@ -181,7 +181,7 @@ func (app *App) writeThemeAssets() error {
 func (app *App) themeVersion() string {
 	hash := sha256.New()
 	for _, name := range []string{"style.css", "app.js", "init.js"} {
-		data, _ := themeFS.ReadFile("theme/" + name)
+		data, _ := assetsFS.ReadFile("web/" + name)
 		hash.Write(data)
 	}
 	hash.Write(app.ThemeCSS)

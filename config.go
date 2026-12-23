@@ -15,6 +15,7 @@ const (
 	defaultSrcDir      = "docs"
 	defaultOutDir      = "dist"
 	defaultPublicDir   = "public"
+	defaultThemeCSS    = "theme/theme.css"
 	defaultTitle       = "DOCS_GO"
 	defaultLogoFile    = "/docs-go.svg"
 	defaultDescription = "Documentation built with docs-go."

@@ -67,13 +67,13 @@ func LoadApp(projectRoot, configFile, srcFlag, outFlag string) (*App, error) {
 		return nil, err
 	}
 
-	layoutData, err := themeFS.ReadFile("theme/layout.html")
+	layoutData, err := assetsFS.ReadFile("web/layout.html")
 	if err != nil {
 		return nil, fmt.Errorf("read theme layout: %w", err)
 	}
 	app.Layout = compileLayout(string(layoutData))
 
-	app.Favicon, err = themeFS.ReadFile("theme/favicon.ico")
+	app.Favicon, err = assetsFS.ReadFile("web/favicon.ico")
 	if err != nil {
 		return nil, fmt.Errorf("read theme favicon: %w", err)
 	}

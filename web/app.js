@@ -251,37 +251,6 @@
 	var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 	var CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>';
 
-	function copyText(text) {
-		if (navigator.clipboard && navigator.clipboard.writeText) {
-			return navigator.clipboard.writeText(text);
-		}
-
-		return new Promise(function (resolve, reject) {
-			var textarea = document.createElement("textarea");
-			textarea.value = text;
-			textarea.setAttribute("readonly", "");
-			textarea.style.position = "fixed";
-			textarea.style.opacity = "0";
-			document.body.appendChild(textarea);
-			textarea.select();
-
-			try {
-				var ok = document.execCommand("copy");
-				document.body.removeChild(textarea);
-
-				if (ok) {
-					resolve();
-					return;
-				}
-
-				reject(new Error("copy failed"));
-			} catch (error) {
-				document.body.removeChild(textarea);
-				reject(error);
-			}
-		});
-	}
-
 	var copyLabel = ui.copy || "Copy";
 	var copiedLabel = ui.copied || "Copied";
 
@@ -295,6 +264,10 @@
 	}
 
 	function addCopyButtons() {
+		if (!navigator.clipboard || !navigator.clipboard.writeText) {
+			return;
+		}
+
 		document.querySelectorAll(".code-block").forEach(function (block) {
 			var pre = block.querySelector("pre");
 			if (!pre) {
@@ -308,7 +281,7 @@
 
 			var resetTimer = null;
 			button.addEventListener("click", function () {
-				copyText(pre.textContent).then(function () {
+				navigator.clipboard.writeText(pre.textContent).then(function () {
 					window.clearTimeout(resetTimer);
 					setCopyState(button, true);
 

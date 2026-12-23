@@ -12,8 +12,8 @@ import (
 	"acovia.net/docs-go/internal/record"
 )
 
-//go:embed theme scaffold
-var themeFS embed.FS
+//go:embed web scaffold
+var assetsFS embed.FS
 
 const version = "1.1.0"
 
@@ -40,7 +40,7 @@ func runInit(root string, force bool, configName string) error {
 
 	var created, kept []string
 
-	err := fs.WalkDir(themeFS, "scaffold", func(current string, entry fs.DirEntry, err error) error {
+	err := fs.WalkDir(assetsFS, "scaffold", func(current string, entry fs.DirEntry, err error) error {
 		if err != nil || entry.IsDir() {
 			return err
 		}
@@ -56,7 +56,7 @@ func runInit(root string, force bool, configName string) error {
 			return nil
 		}
 
-		data, err := themeFS.ReadFile(current)
+		data, err := assetsFS.ReadFile(current)
 		if err != nil {
 			return err
 		}
@@ -100,7 +100,10 @@ func runInit(root string, force bool, configName string) error {
 }
 
 func writeDefaultConfig(path string) error {
-	data, err := json.MarshalIndent(defaults(), "", "  ")
+	config := defaults()
+	config.ThemeCSS = defaultThemeCSS
+
+	data, err := json.MarshalIndent(config, "", "  ")
 	if err != nil {
 		return fmt.Errorf("encode config: %w", err)
 	}

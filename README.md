@@ -72,7 +72,8 @@ my-docs/
       getting-started.md
       configuration.md
   public/                copied to the root of the output
-  theme.css              optional custom theme (theme_css)
+  theme/
+    theme.css            custom theme (theme_css)
   dist/                  generated
 ~~~
 
@@ -105,13 +106,13 @@ A site uses two files: `config/docs.json` for settings and `config/sidebar.json`
 
 ## Theme
 
-The default theme stays embedded in the binary. Set `theme_css` in `config/docs.json` to a CSS file to load it after the built-in stylesheet:
+The default theme stays embedded in the binary. `init` creates `theme/theme.css` with the built-in theme variables and sets `theme_css` in `config/docs.json` to it:
 
 ~~~json
-"theme_css": "theme.css"
+"theme_css": "theme/theme.css"
 ~~~
 
-`build` copies it to `assets/theme.css`; `dev` serves it from source. The built-in theme keeps its colours and metrics as `:root` variables. Override them in the custom file, for example:
+Edit that file or point `theme_css` at another CSS file to layer it after the built-in stylesheet. `build` copies it to `assets/theme.css`; `dev` serves it from source. The built-in theme keeps its colours, fonts and metrics as `:root` variables. Override them in the custom file, for example:
 
 ~~~css
 :root {

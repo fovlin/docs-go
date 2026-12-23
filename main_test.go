@@ -41,11 +41,17 @@ func TestInitCustomConfig(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(root, "config/docs.json")); !os.IsNotExist(err) {
 		t.Fatalf("unexpected config/docs.json: %v", err)
 	}
+	if _, err := os.Stat(filepath.Join(root, "theme/theme.css")); err != nil {
+		t.Fatalf("missing generated theme: %v", err)
+	}
 	app, err := LoadApp(root, "site.json", "", "")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if app.Config.Title == "" {
 		t.Fatal("empty title")
+	}
+	if app.Config.ThemeCSS != defaultThemeCSS || len(app.ThemeCSS) == 0 {
+		t.Fatalf("custom theme not loaded: path=%q content=%d", app.Config.ThemeCSS, len(app.ThemeCSS))
 	}
 }
