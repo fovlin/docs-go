@@ -69,6 +69,8 @@
 html {
 	scroll-behavior: smooth;
 	scroll-padding-top: calc(var(--topbar-h) + 24px);
+	scrollbar-width: thin;
+	scrollbar-color: var(--line-strong) transparent;
 }
 
 body {
@@ -79,7 +81,6 @@ body {
 	font-size: var(--text-body);
 	line-height: 1.7;
 	text-rendering: optimizeLegibility;
-	-webkit-font-smoothing: antialiased;
 }
 
 body.sidebar-open {
@@ -95,29 +96,13 @@ button {
 }
 
 svg {
+	flex: 0 0 auto;
 	width: 24px;
 	height: 24px;
 }
 
 ::selection {
 	background: var(--selection);
-}
-
-::-webkit-scrollbar {
-	width: 10px;
-	height: 10px;
-}
-
-::-webkit-scrollbar-thumb {
-	border: 2px solid transparent;
-	border-radius: 108px;
-	background: var(--line-strong);
-	background-clip: padding-box;
-}
-
-::-webkit-scrollbar-thumb:hover {
-	background: var(--ink-3);
-	background-clip: padding-box;
 }
 
 :focus-visible {
@@ -215,10 +200,6 @@ svg {
 	scrollbar-width: none;
 }
 
-.nav::-webkit-scrollbar {
-	display: none;
-}
-
 .nav-link {
 	display: inline-flex;
 	flex: 0 0 auto;
@@ -293,10 +274,6 @@ svg {
 	overflow-y: hidden;
 	scrollbar-width: none;
 	overscroll-behavior-inline: contain;
-}
-
-.social-links::-webkit-scrollbar {
-	display: none;
 }
 
 .social-link {
