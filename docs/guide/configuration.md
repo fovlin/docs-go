@@ -60,7 +60,7 @@ Every field is optional. Paths are resolved against the project directory; absol
 
 ### Theme
 
-`theme_css` keeps the default theme embedded in the binary and layers a project stylesheet on top of it. The built-in theme defines its palette, typography and metrics as `:root` variables in `assets/style.css`; `init` writes these defaults to `theme/theme.css` so they can be edited in one place. Override them in the custom file:
+`theme_css` keeps the default theme embedded in the binary and layers a project stylesheet on top of it. The built-in theme defines its palette, typography and metrics as `:root` variables in `assets/style.css`; `init` writes these defaults to `theme/theme.css` so they can be edited in one place. See [Theme variables](/guide/theme) for the complete list. Override them in the custom file:
 
 ~~~css
 :root {

@@ -4,6 +4,7 @@
 
 - Copy buttons now use the Clipboard API instead of the deprecated `document.execCommand`.
 - Copy buttons stay hidden until the code block is hovered or focused, including on touch devices.
+- Added a complete theme variable reference and exposed print colours and the 2px radius as variables.
 - `init` now creates `theme/theme.css` with the built-in theme variables and sets `theme_css` to it.
 - Renamed the embedded built-in theme directory from `theme` to `web` to keep it distinct from project themes.
 - Added the `theme_css` option to load a project CSS file after the built-in theme in both `build` and `dev`.

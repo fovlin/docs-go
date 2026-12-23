@@ -27,4 +27,5 @@ docs-go dev
 - [Overview](/guide/)
 - [Getting started](/guide/getting-started)
 - [Configuration](/guide/configuration)
+- [Theme variables](/guide/theme)
 - [Markdown](/guide/markdown)

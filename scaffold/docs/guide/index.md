@@ -4,6 +4,7 @@ docs-go reads Markdown files and writes one HTML page per file. This guide cover
 
 - [Getting started](/guide/getting-started) — install, create a project, build and preview.
 - [Configuration](/guide/configuration) — every field in `config/docs.json` and `config/sidebar.json`.
+- [Theme variables](/guide/theme) — every `:root` variable available to custom themes.
 - [Markdown](/guide/markdown) — the supported syntax.
 
 ## Pages

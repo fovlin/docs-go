@@ -112,7 +112,7 @@ The default theme stays embedded in the binary. `init` creates `theme/theme.css`
 "theme_css": "theme/theme.css"
 ~~~
 
-Edit that file or point `theme_css` at another CSS file to layer it after the built-in stylesheet. `build` copies it to `assets/theme.css`; `dev` serves it from source. The built-in theme keeps its colours, fonts and metrics as `:root` variables. Override them in the custom file, for example:
+Edit that file or point `theme_css` at another CSS file to layer it after the built-in stylesheet. `build` copies it to `assets/theme.css`; `dev` serves it from source. The built-in theme keeps its colours, fonts and metrics as `:root` variables; [Theme variables](docs/guide/theme.md) lists the complete set. Override them in the custom file, for example:
 
 ~~~css
 :root {

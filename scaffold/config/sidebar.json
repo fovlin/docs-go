@@ -13,6 +13,10 @@
           "link": "/guide/configuration"
         },
         {
+          "text": "Theme variables",
+          "link": "/guide/theme"
+        },
+        {
           "text": "Markdown",
           "link": "/guide/markdown"
         }
