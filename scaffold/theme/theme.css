@@ -93,9 +93,14 @@
 	--radius-2xs: 2px;
 	--topbar-h: 56px;
 	--main-pad-top: 40px;
-	--main-pad-x: 36px;
+	--main-pad-x: 32px;
+	--doc-page-pad-x: 24px;
+	--doc-page-pad-y: 24px;
+	--sidebar-inset: 0px;
 	--sidebar-w: 264px;
 	--outline-w: 220px;
 	--content-w: 720px;
-	--shell-w: 1400px;
+
+	--shell-gap: 0px;
+	--content-gap: var(--main-pad-x);
 }

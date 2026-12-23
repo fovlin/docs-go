@@ -15,7 +15,7 @@ import (
 //go:embed web scaffold
 var assetsFS embed.FS
 
-const version = "1.1.0"
+const version = "1.2.0"
 
 func runInit(root string, force bool, configName string) error {
 	if info, err := os.Stat(root); err == nil && !info.IsDir() {

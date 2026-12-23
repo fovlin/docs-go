@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 - 2026-12-23
 
+- Split the default theme layout into separate sidebar, doc page and outline containers while keeping the flat default appearance.
 - Copy buttons now use the Clipboard API instead of the deprecated `document.execCommand`.
 - Copy buttons stay hidden until the code block is hovered or focused, including on touch devices.
 - Added a complete theme variable reference and exposed print colours and the 2px radius as variables.

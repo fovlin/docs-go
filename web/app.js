@@ -75,26 +75,22 @@
 		applyThemeColor();
 	}
 
+	function storeTheme(value) {
+		try {
+			localStorage.setItem(THEME_KEY, value);
+		} catch (error) {
+			/* ignore */
+		}
+	}
+
 	var themeButton = document.getElementById("theme-button");
 	if (themeButton) {
 		themeButton.addEventListener("click", function () {
 			var system = systemTheme();
 			var next = (root.dataset.theme || system) === "dark" ? "light" : "dark";
-			var followSystem = next === system;
 
-			try {
-				localStorage.setItem(THEME_KEY, followSystem ? "system" : next);
-			} catch (error) {
-				/* ignore */
-			}
-
-			if (followSystem) {
-				delete root.dataset.theme;
-			} else {
-				root.dataset.theme = next;
-			}
-
-			applyThemeColor();
+			storeTheme(next === system ? "system" : next);
+			updateTheme();
 		});
 	}
 
@@ -150,18 +146,11 @@
 
 	if (sidebar) {
 		sidebar.addEventListener("click", function (event) {
-			var link = event.target.closest ? event.target.closest("a") : null;
-			if (link && window.innerWidth <= 960) {
+			if (event.target.closest("a") && window.innerWidth <= 960) {
 				setSidebar(false);
 			}
 		});
 	}
-
-	window.addEventListener("resize", function () {
-		if (window.innerWidth > 960 && document.body.classList.contains("sidebar-open")) {
-			setSidebar(false);
-		}
-	});
 
 	/* collapsible sidebar groups ------------------------------------------- */
 
@@ -227,7 +216,7 @@
 		}
 
 		pageMenu.addEventListener("click", function (event) {
-			if (event.target.closest && event.target.closest("a")) {
+			if (event.target.closest("a")) {
 				setPageMenu(false);
 			}
 		});
@@ -239,12 +228,16 @@
 			setPageMenu(false);
 		});
 
-		window.addEventListener("resize", function () {
-			if (window.innerWidth > 1240 && !pageMenu.hidden) {
-				setPageMenu(false);
-			}
-		});
 	}
+
+	window.addEventListener("resize", function () {
+		if (window.innerWidth > 960 && document.body.classList.contains("sidebar-open")) {
+			setSidebar(false);
+		}
+		if (pageMenu && !pageMenu.hidden && window.innerWidth > 1240) {
+			setPageMenu(false);
+		}
+	});
 
 	/* copy code ------------------------------------------------------------ */
 
