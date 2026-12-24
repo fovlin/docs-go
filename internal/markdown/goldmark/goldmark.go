@@ -19,6 +19,7 @@ var documentParser = parser.New(
 var documentRenderer = html.New(
 	html.WithExtensions(extension.NewGFMHTMLRenderer(), containerRendererExtension{}),
 	html.WithHardWraps(),
+	html.WithUnsafe(),
 )
 
 // Heading is one heading in a document, in source order.

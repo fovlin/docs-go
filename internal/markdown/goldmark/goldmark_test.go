@@ -194,7 +194,7 @@ func TestCommonMarkExtensions(t *testing.T) {
 	for _, want := range []string{
 		`<h1 id="title">Title</h1>`,
 		`<a href="/target">link</a>`,
-		"<!-- raw HTML omitted -->",
+		"<div>block</div>",
 	} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %q in %s", want, html)
