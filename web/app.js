@@ -239,6 +239,20 @@
 		}
 	});
 
+	/* heading anchors ------------------------------------------------------ */
+
+	document.querySelectorAll(".doc h1[id], .doc h2[id], .doc h3[id], .doc h4[id], .doc h5[id], .doc h6[id]").forEach(function (heading) {
+		if (heading.querySelector(".header-anchor")) {
+			return;
+		}
+
+		var anchor = document.createElement("a");
+		anchor.className = "header-anchor";
+		anchor.href = "#" + heading.id;
+		anchor.setAttribute("aria-label", "Link to this heading");
+		heading.appendChild(anchor);
+	});
+
 	/* copy code ------------------------------------------------------------ */
 
 	var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
@@ -261,12 +275,7 @@
 			return;
 		}
 
-		document.querySelectorAll(".code-block").forEach(function (block) {
-			var pre = block.querySelector("pre");
-			if (!pre) {
-				return;
-			}
-
+		document.querySelectorAll(".doc pre").forEach(function (pre) {
 			var button = document.createElement("button");
 			button.type = "button";
 			button.className = "copy-btn";
@@ -274,7 +283,8 @@
 
 			var resetTimer = null;
 			button.addEventListener("click", function () {
-				navigator.clipboard.writeText(pre.textContent).then(function () {
+				var code = pre.querySelector("code") || pre;
+				navigator.clipboard.writeText(code.textContent).then(function () {
 					window.clearTimeout(resetTimer);
 					setCopyState(button, true);
 
@@ -286,7 +296,7 @@
 				});
 			});
 
-			block.appendChild(button);
+			pre.appendChild(button);
 		});
 	}
 

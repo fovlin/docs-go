@@ -18,6 +18,7 @@ Every field is optional. Paths are resolved against the project directory; absol
   "out_dir": "dist",
   "public_dir": "public",
   "theme_css": "theme/theme.css",
+  "markdown_parser": "goldmark",
   "clean_urls": true,
   "sidebar_file": "config/sidebar.json",
   "site_url": "https://example.com/docs",
@@ -53,6 +54,7 @@ Every field is optional. Paths are resolved against the project directory; absol
 | `out_dir` | `dist` | Build output directory. |
 | `public_dir` | `public` | Files copied to the output root. |
 | `theme_css` | empty | CSS file loaded after the built-in theme stylesheet. Paths resolve against the project directory. `init` generates `theme/theme.css` and sets this field to it. `build` writes it to `assets/theme.css`; `dev` serves it from source. |
+| `markdown_parser` | `goldmark` | Markdown engine: `goldmark` uses goldmark with GFM extensions, `builtin` uses the bundled subset parser. |
 | `clean_urls` | `true` | Write non-index pages as `<name>/index.html` and drop the extension from page URLs. With `false` pages are written as `<name>.html` and linked by that file name. An index page uses the directory URL `/dir` in both cases. |
 | `sidebar_file` | `config/sidebar.json` | Sidebar file. |
 | `site_url` | empty | Absolute site address, used for canonical links and the sitemap. Must start with `http://` or `https://`. |

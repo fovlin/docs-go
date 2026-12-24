@@ -806,20 +806,13 @@ svg {
    code blocks
    ========================================================================== */
 
-.code-block {
+.doc pre {
 	position: relative;
 	margin: 1.4em 0;
 	overflow: hidden;
 	border: 1px solid var(--code-block-border);
 	border-radius: var(--radius-md);
 	background: var(--code-bg);
-}
-
-.code-block pre {
-	margin: 0;
-	padding: 16px 18px;
-	overflow-x: auto;
-	background: transparent;
 	color: var(--code-ink);
 	font-family: var(--mono);
 	font-size: var(--text-code);
@@ -828,11 +821,16 @@ svg {
 }
 
 .doc pre code {
-	padding: 0;
+	display: block;
+	padding: 16px 18px;
+	overflow-x: auto;
 	border: 0;
+	border-radius: 0;
 	background: none;
 	color: inherit;
+	font-family: inherit;
 	font-size: inherit;
+	line-height: inherit;
 }
 
 .copy-btn {
@@ -859,8 +857,8 @@ svg {
 	height: 16px;
 }
 
-.code-block:hover .copy-btn,
-.code-block:focus-within .copy-btn {
+.doc pre:hover .copy-btn,
+.doc pre:focus-within .copy-btn {
 	opacity: 1;
 	pointer-events: auto;
 }
@@ -1348,7 +1346,7 @@ svg {
 		padding: 26px var(--main-pad-x) 56px;
 	}
 
-	.code-block {
+	.doc pre {
 		margin-inline: calc(var(--doc-page-pad-x) * -1);
 		border-right: 0;
 		border-left: 0;
@@ -1426,11 +1424,11 @@ svg {
 		color: var(--print-ink);
 	}
 
-	.code-block {
+	.doc pre {
 		background: var(--print-code-bg);
 	}
 
-	.code-block pre {
+	.doc pre code {
 		color: var(--print-ink);
 	}
 

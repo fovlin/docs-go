@@ -1,4 +1,7 @@
-# docs-go Markdown parser
+# Built-in Markdown parser
+
+This is the bundled parser selected by `"markdown_parser": "builtin"`. The
+default parser is goldmark (see `internal/markdown/goldmark`).
 
 ## Paragraphs
 

@@ -10,9 +10,17 @@ import (
 	"strings"
 
 	"acovia.net/docs-go/internal/markdown"
+	"acovia.net/docs-go/internal/markdown/goldmark"
 )
 
-func (app *App) parsePage(page *Page, data []byte) (*markdown.Document, error) {
+type renderedMarkdown struct {
+	Body           string
+	Headings       []markdown.Heading
+	FirstH1        string
+	FirstParagraph string
+}
+
+func (app *App) renderPageHTML(page *Page, data []byte) ([]byte, error) {
 	if data == nil {
 		var err error
 		data, err = os.ReadFile(filepath.Join(app.SrcDir, filepath.FromSlash(page.SourcePath)))
@@ -21,20 +29,16 @@ func (app *App) parsePage(page *Page, data []byte) (*markdown.Document, error) {
 		}
 	}
 
-	return markdown.Parse(data), nil
-}
-
-func (app *App) renderPageHTML(page *Page, data []byte) ([]byte, error) {
-	document, err := app.parsePage(page, data)
-	if err != nil {
-		return nil, err
+	resolve := func(destination string, image bool) string {
+		return app.resolveDestination(page, destination, image)
 	}
+	rendered := app.renderMarkdown(data, resolve)
 
-	page.Heading = document.FirstH1
+	page.Heading = rendered.FirstH1
 	if page.Heading == "" {
 		page.Heading = humanizeTitle(page.SourcePath)
 	}
-	page.Description = truncateRunes(strings.TrimSpace(document.FirstParagraph), 160)
+	page.Description = truncateRunes(strings.TrimSpace(rendered.FirstParagraph), 160)
 	if page.Description == "" {
 		page.Description = app.Description
 	}
@@ -43,15 +47,37 @@ func (app *App) renderPageHTML(page *Page, data []byte) ([]byte, error) {
 	state.Nav = app.navFor(page.URL)
 	state.Sidebar = app.applySidebar(page.URL)
 	app.applyNavigation(state)
-	state.Body = document.Render(func(destination string, image bool) string {
-		return app.resolveDestination(page, destination, image)
-	})
-	state.Outline = filterOutline(document.Headings, app.Outline.Level)
+	state.Body = rendered.Body
+	state.Outline = filterOutline(rendered.Headings, app.Outline.Level)
 	state.EditURL = app.editURL(page)
 	state.LastUpdated = app.lastUpdated(page)
 	app.fillPageChrome(state)
 
 	return app.renderLayout(state), nil
+}
+
+func (app *App) renderMarkdown(source []byte, resolve func(destination string, image bool) string) renderedMarkdown {
+	if app.MarkdownParser == "builtin" {
+		document := markdown.Parse(source)
+		return renderedMarkdown{
+			Body:           document.Render(resolve),
+			Headings:       document.Headings,
+			FirstH1:        document.FirstH1,
+			FirstParagraph: document.FirstParagraph,
+		}
+	}
+
+	document := goldmark.Parse(source, resolve)
+	headings := make([]markdown.Heading, len(document.Headings))
+	for index, heading := range document.Headings {
+		headings[index] = markdown.Heading{Level: heading.Level, Text: heading.Text, ID: heading.ID}
+	}
+	return renderedMarkdown{
+		Body:           document.Body,
+		Headings:       headings,
+		FirstH1:        document.FirstH1,
+		FirstParagraph: document.FirstParagraph,
+	}
 }
 
 func (app *App) resolveDestination(page *Page, raw string, image bool) string {

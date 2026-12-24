@@ -125,7 +125,7 @@ Put extra images and fonts under `public_dir`, such as `public/assets/bg.webp`; 
 
 ## Markdown
 
-The parser supports a subset of Markdown. See [docs/guide/markdown.md](docs/guide/markdown.md).
+Markdown is rendered with [goldmark](https://github.com/yuin/goldmark) and its GFM extensions, plus the docs-go `::: tip` containers. The bundled subset parser is kept and can be selected with `"markdown_parser": "builtin"`. See [docs/guide/markdown.md](docs/guide/markdown.md).
 
 ## Build
 

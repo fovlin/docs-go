@@ -20,6 +20,7 @@ const (
 	defaultLogoFile    = "/docs-go.svg"
 	defaultDescription = "Documentation built with docs-go."
 	defaultLang        = "en"
+	defaultMarkdown    = "goldmark"
 )
 
 type Config struct {
@@ -31,6 +32,8 @@ type Config struct {
 	OutDir    string `json:"out_dir"`
 	PublicDir string `json:"public_dir"`
 	ThemeCSS  string `json:"theme_css"`
+
+	MarkdownParser string `json:"markdown_parser"`
 
 	CleanURLs   bool   `json:"clean_urls"`
 	SiteURL     string `json:"site_url"`
@@ -140,6 +143,7 @@ func (config *Config) applyDefaults() {
 	config.SidebarFile = firstNonEmpty(config.SidebarFile, defaultSidebarFile)
 	config.Logo = firstNonEmpty(config.Logo, defaultLogoFile)
 
+	config.MarkdownParser = firstNonEmpty(config.MarkdownParser, defaultMarkdown)
 	config.SiteURL = strings.TrimSpace(config.SiteURL)
 	config.ThemeCSS = strings.TrimSpace(config.ThemeCSS)
 	config.Logo = strings.TrimSpace(config.Logo)
@@ -189,6 +193,10 @@ func (config Config) validate() error {
 
 	if config.Sitemap && config.SiteURL == "" {
 		return fmt.Errorf("sitemap requires site_url")
+	}
+
+	if config.MarkdownParser != "goldmark" && config.MarkdownParser != "builtin" {
+		return fmt.Errorf("markdown_parser must be goldmark or builtin")
 	}
 
 	return nil
