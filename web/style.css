@@ -95,6 +95,8 @@
 	--main-pad-x: 32px;
 	--doc-page-pad-x: 24px;
 	--doc-page-pad-y: 24px;
+	--sidebar-pad-x: 16px;
+	--sidebar-pad-y: 16px;
 	--sidebar-inset: 0px;
 	--sidebar-w: 264px;
 	--outline-w: 220px;
@@ -383,11 +385,12 @@ svg {
 
 .page-menu {
 	position: fixed;
-	top: calc(var(--topbar-h) + 8px);
+	top: var(--topbar-h);
+	margin-top: 8px;
 	right: 16px;
 	z-index: 80;
-	width: min(max(300px, 38%), calc(100vw - 32px));
-	max-height: calc(100vh - var(--topbar-h) - 16px);
+	width: min(max(300px, 38%), 100vw - 32px);
+	max-height: 90vh;
 	overflow-y: auto;
 	padding: 14px;
 	border: 1px solid var(--line-strong);
@@ -437,7 +440,6 @@ svg {
 	height: calc(100vh - var(--topbar-h) - var(--sidebar-inset) * 2);
 	overflow-y: auto;
 	overscroll-behavior: contain;
-	padding: 16px;
 	border-right: 1px solid var(--line);
 	scrollbar-width: thin;
 }
@@ -446,6 +448,7 @@ svg {
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
+	padding: var(--sidebar-pad-y) var(--sidebar-pad-x);
 }
 
 .sidebar.mobile-only {
@@ -1346,8 +1349,7 @@ svg {
 	}
 
 	.code-block {
-		margin-right: calc(-1 * var(--doc-page-pad-x));
-		margin-left: calc(-1 * var(--doc-page-pad-x));
+		margin-inline: calc(var(--doc-page-pad-x) * -1);
 		border-right: 0;
 		border-left: 0;
 		border-radius: 0;

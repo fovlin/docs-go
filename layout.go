@@ -301,10 +301,6 @@ func outlineList(page *RenderState) string {
 }
 
 func outlineHTML(page *RenderState) string {
-	if len(page.Outline) == 0 {
-		return ""
-	}
-
 	var b strings.Builder
 	b.WriteString("<aside class=\"outline\">")
 	fmt.Fprintf(&b, "<a class=\"outline-title\" href=\"#\">%s</a>", escapeHTML(page.Config.Outline.Label))
@@ -314,25 +310,15 @@ func outlineHTML(page *RenderState) string {
 }
 
 func pageMenuButton(page *RenderState) string {
-	if len(page.Outline) == 0 && len(page.Config.SocialLinks) == 0 {
-		return ""
-	}
-
 	return fmt.Sprintf("<button class=\"icon-btn page-menu-btn\" id=\"page-menu-btn\" type=\"button\" aria-label=\"%s\" aria-expanded=\"false\" aria-controls=\"page-menu\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M9 6h11M9 12h11M9 18h11\"/><circle cx=\"4.5\" cy=\"6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.5\" cy=\"12\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.5\" cy=\"18\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg></button>", escapeHTML(page.UI.PageMenu))
 }
 
 func pageMenu(page *RenderState) string {
-	if len(page.Outline) == 0 && len(page.Config.SocialLinks) == 0 {
-		return ""
-	}
-
 	var b strings.Builder
 	b.WriteString("<div class=\"page-menu\" id=\"page-menu\" hidden>")
-	if len(page.Outline) > 0 {
-		fmt.Fprintf(&b, "<div class=\"page-menu-section\"><a class=\"page-menu-title\" href=\"#\">%s</a>", escapeHTML(page.Config.Outline.Label))
-		b.WriteString(outlineList(page))
-		b.WriteString("</div>")
-	}
+	fmt.Fprintf(&b, "<div class=\"page-menu-section\"><a class=\"page-menu-title\" href=\"#\">%s</a>", escapeHTML(page.Config.Outline.Label))
+	b.WriteString(outlineList(page))
+	b.WriteString("</div>")
 	if len(page.Config.SocialLinks) > 0 {
 		b.WriteString("<div class=\"page-menu-social\">")
 		b.WriteString(socialLinks(page))
