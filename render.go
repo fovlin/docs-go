@@ -68,13 +68,9 @@ func (app *App) renderMarkdown(source []byte, resolve func(destination string, i
 	}
 
 	document := goldmark.Parse(source, resolve)
-	headings := make([]markdown.Heading, len(document.Headings))
-	for index, heading := range document.Headings {
-		headings[index] = markdown.Heading{Level: heading.Level, Text: heading.Text, ID: heading.ID}
-	}
 	return renderedMarkdown{
 		Body:           document.Body,
-		Headings:       headings,
+		Headings:       document.Headings,
 		FirstH1:        document.FirstH1,
 		FirstParagraph: document.FirstParagraph,
 	}

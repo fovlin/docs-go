@@ -3,7 +3,6 @@ package markdown
 import (
 	"fmt"
 	"html"
-	"net/url"
 	"strings"
 )
 
@@ -209,27 +208,11 @@ func (r *renderer) safeDestination(value string, image bool) string {
 	}
 
 	switch {
-	case safeURL(value, image):
+	case SafeURL(value, image):
 		return value
 	case image:
 		return ""
 	default:
 		return "#"
 	}
-}
-
-func safeURL(value string, image bool) bool {
-	parsed, err := url.Parse(strings.TrimSpace(value))
-	if err != nil {
-		return false
-	}
-
-	switch strings.ToLower(parsed.Scheme) {
-	case "", "http", "https":
-		return true
-	case "mailto":
-		return !image
-	}
-
-	return false
 }

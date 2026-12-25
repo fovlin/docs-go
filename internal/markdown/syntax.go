@@ -189,32 +189,12 @@ func stripBlockquote(line string) string {
 	return line[index:]
 }
 
-var containerTitles = map[string]string{
-	"tip": "TIP", "info": "INFO", "note": "NOTE",
-	"warning": "WARNING", "danger": "DANGER", "details": "Details",
-}
-
 func containerStart(line string) (kind, title string, ok bool) {
 	indent, index := leadingSpace(line)
 	if indent > 3 || !strings.HasPrefix(line[index:], ":::") {
 		return "", "", false
 	}
-
-	rest := strings.TrimSpace(line[index+3:])
-	fields := strings.Fields(rest)
-	if len(fields) == 0 {
-		return "", "", false
-	}
-
-	kind = strings.ToLower(fields[0])
-	title, ok = containerTitles[kind]
-	if !ok {
-		return "", "", false
-	}
-	if custom := strings.TrimSpace(rest[len(fields[0]):]); custom != "" {
-		title = custom
-	}
-	return kind, title, true
+	return ContainerHeading(line[index+3:])
 }
 
 func isContainerClose(line string) bool {

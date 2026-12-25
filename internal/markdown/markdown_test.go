@@ -647,8 +647,8 @@ func TestSafeURL(t *testing.T) {
 	}
 
 	for _, test := range cases {
-		if got := safeURL(test.value, test.image); got != test.want {
-			t.Errorf("safeURL(%q, %t) = %t; want %t", test.value, test.image, got, test.want)
+		if got := SafeURL(test.value, test.image); got != test.want {
+			t.Errorf("SafeURL(%q, %t) = %t; want %t", test.value, test.image, got, test.want)
 		}
 	}
 }

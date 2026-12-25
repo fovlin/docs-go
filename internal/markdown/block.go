@@ -71,7 +71,7 @@ type headingBlock struct {
 func (p *parser) heading(level int, text string) block {
 	inlines := parseInline(text)
 	plain := plainInlines(inlines)
-	id := p.uniqueHeadingID(plain)
+	id := p.headingIDs.Next(plain)
 
 	p.headings = append(p.headings, Heading{Level: level, Text: plain, ID: id})
 	if level == 1 && p.firstH1 == "" {

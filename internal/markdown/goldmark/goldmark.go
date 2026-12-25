@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"strings"
 
+	md "acovia.net/docs-go/internal/markdown"
 	"github.com/yuin/goldmark/v2/ast"
 	"github.com/yuin/goldmark/v2/extension"
 	"github.com/yuin/goldmark/v2/parser"
@@ -22,17 +23,10 @@ var documentRenderer = html.New(
 	html.WithUnsafe(),
 )
 
-// Heading is one heading in a document, in source order.
-type Heading struct {
-	Level int
-	Text  string
-	ID    string
-}
-
 // Document is the rendered page body and its metadata.
 type Document struct {
 	Body           string
-	Headings       []Heading
+	Headings       []md.Heading
 	FirstH1        string
 	FirstParagraph string
 }
@@ -45,7 +39,7 @@ func Parse(source []byte, resolve func(destination string, image bool) string) *
 	source = []byte(normalized)
 
 	root := documentParser.Parse(source)
-	meta := &documentMeta{used: make(map[string]bool)}
+	meta := &documentMeta{}
 	prepare(root, source, resolve, meta)
 
 	var output bytes.Buffer
@@ -68,9 +62,9 @@ func prepare(root ast.Node, source []byte, resolve func(destination string, imag
 		switch n := node.(type) {
 		case *ast.Heading:
 			headingText := inlineText(n, source)
-			id := meta.headingID(headingText)
+			id := meta.ids.Next(headingText)
 			n.SetAttribute("id", text.NewMultiLineValueFromString(id, text.IdentityDecoder))
-			meta.headings = append(meta.headings, Heading{Level: n.Level, Text: headingText, ID: id})
+			meta.headings = append(meta.headings, md.Heading{Level: n.Level, Text: headingText, ID: id})
 			if n.Level == 1 && meta.firstH1 == "" {
 				meta.firstH1 = headingText
 			}
@@ -87,7 +81,7 @@ func prepare(root ast.Node, source []byte, resolve func(destination string, imag
 		case *ast.Image:
 			n.Destination = destinationValue(resolveDestination(n.Destination.Value(source), true, resolve))
 		case *ast.AutoLink:
-			if !safeURL(n.Destination.Value(source), false) {
+			if !md.SafeURL(n.Destination.Value(source), false) {
 				n.Destination = destinationValue("#")
 			}
 		}

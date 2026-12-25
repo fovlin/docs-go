@@ -6,6 +6,7 @@ import (
 	"io"
 	"strings"
 
+	md "acovia.net/docs-go/internal/markdown"
 	"github.com/yuin/goldmark/v2/ast"
 	"github.com/yuin/goldmark/v2/parser"
 	"github.com/yuin/goldmark/v2/renderer"
@@ -15,11 +16,6 @@ import (
 )
 
 var kindContainer = ast.NewNodeKind("Container")
-
-var containerTitles = map[string]string{
-	"tip": "TIP", "info": "INFO", "note": "NOTE",
-	"warning": "WARNING", "danger": "DANGER", "details": "Details",
-}
 
 type containerNode struct {
 	ast.BaseBlock
@@ -106,22 +102,7 @@ func containerStart(line []byte, offset int) (kind, title string, ok bool) {
 	if indent > 3 || !strings.HasPrefix(string(line[pos:]), ":::") {
 		return "", "", false
 	}
-
-	rest := strings.TrimSpace(string(line[pos+3:]))
-	fields := strings.Fields(rest)
-	if len(fields) == 0 {
-		return "", "", false
-	}
-
-	kind = strings.ToLower(fields[0])
-	title, ok = containerTitles[kind]
-	if !ok {
-		return "", "", false
-	}
-	if custom := strings.TrimSpace(rest[len(fields[0]):]); custom != "" {
-		title = custom
-	}
-	return kind, title, true
+	return md.ContainerHeading(string(line[pos+3:]))
 }
 
 func isContainerClose(line []byte, offset int) bool {
