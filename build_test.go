@@ -80,6 +80,7 @@ func TestBuild(t *testing.T) {
 	for _, want := range []string{
 		`<title>Start | Test docs</title>`,
 		`<h2 id="details">`,
+		`<main class="doc-page" id="main-content" tabindex="-1">`,
 		`prev-next-title">Overview`,
 		`prev-next-title">Next`,
 		`href="/guide/next"`,
@@ -87,6 +88,9 @@ func TestBuild(t *testing.T) {
 		if !strings.Contains(page, want) {
 			t.Errorf("missing %q in start page", want)
 		}
+	}
+	if strings.Contains(page, "content-grid") {
+		t.Error("start page still renders the removed content-grid wrapper")
 	}
 }
 

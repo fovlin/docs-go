@@ -71,34 +71,33 @@ func layoutValues(page *RenderState) map[string]string {
 	}
 
 	return map[string]string{
-		"Lang":             escapeHTML(page.Lang),
-		"Appearance":       escapeHTML(page.Appearance),
-		"Version":          escapeHTML(page.Version),
-		"Title":            escapeHTML(page.Title),
-		"Description":      escapeHTML(page.Description),
-		"HeadExtra":        headExtra(page),
-		"OGType":           ogType,
-		"SiteTitle":        escapeHTML(page.Config.Title),
-		"InitURL":          escapeHTML(page.InitURL),
-		"StyleURL":         escapeHTML(page.StyleURL),
-		"ThemeLink":        themeLink(page),
-		"AppURL":           escapeHTML(page.AppURL),
-		"Bootstrap":        page.Bootstrap,
-		"SkipToContent":    escapeHTML(page.UI.SkipToContent),
-		"MenuButton":       menuButton(page),
-		"Brand":            brand(page),
-		"Nav":              navigation(page),
-		"SocialLinks":      socialLinks(page),
-		"PageMenuButton":   pageMenuButton(page),
-		"PageMenu":         pageMenu(page),
-		"ThemeLabel":       escapeHTML(page.UI.Theme),
-		"ShellClass":       shellClass(page),
-		"Sidebar":          sidebarHTML(page),
-		"ContentGridClass": contentGridClass(page),
-		"PageBody":         page.Body,
-		"DocMeta":          docMeta(page),
-		"PrevNext":         prevNext(page),
-		"Outline":          outlineHTML(page),
+		"Lang":           escapeHTML(page.Lang),
+		"Appearance":     escapeHTML(page.Appearance),
+		"Version":        escapeHTML(page.Version),
+		"Title":          escapeHTML(page.Title),
+		"Description":    escapeHTML(page.Description),
+		"HeadExtra":      headExtra(page),
+		"OGType":         ogType,
+		"SiteTitle":      escapeHTML(page.Config.Title),
+		"InitURL":        escapeHTML(page.InitURL),
+		"StyleURL":       escapeHTML(page.StyleURL),
+		"ThemeLink":      themeLink(page),
+		"AppURL":         escapeHTML(page.AppURL),
+		"Bootstrap":      page.Bootstrap,
+		"SkipToContent":  escapeHTML(page.UI.SkipToContent),
+		"MenuButton":     menuButton(page),
+		"Brand":          brand(page),
+		"Nav":            navigation(page),
+		"SocialLinks":    socialLinks(page),
+		"PageMenuButton": pageMenuButton(page),
+		"PageMenu":       pageMenu(page),
+		"ThemeLabel":     escapeHTML(page.UI.Theme),
+		"ShellClass":     shellClass(page),
+		"Sidebar":        sidebarHTML(page),
+		"PageBody":       page.Body,
+		"DocMeta":        docMeta(page),
+		"PrevNext":       prevNext(page),
+		"Outline":        outlineHTML(page),
 	}
 }
 
@@ -206,7 +205,7 @@ func sidebarHTML(page *RenderState) string {
 		b.WriteString("</ul></nav>")
 	}
 
-	b.WriteString("</div></aside><div class=\"sidebar-backdrop\" id=\"sidebar-backdrop\" hidden></div>")
+	b.WriteString("</div></aside>")
 	return b.String()
 }
 
@@ -333,13 +332,6 @@ func shellClass(page *RenderState) string {
 		return "shell no-sidebar"
 	}
 	return "shell"
-}
-
-func contentGridClass(page *RenderState) string {
-	if len(page.Outline) == 0 {
-		return "content-grid no-outline"
-	}
-	return "content-grid"
 }
 
 func escapeHTML(value string) string {

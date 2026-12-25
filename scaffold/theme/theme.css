@@ -103,6 +103,5 @@
 	--outline-w: 220px;
 	--content-w: 720px;
 
-	--shell-gap: 0px;
-	--content-gap: var(--main-pad-x);
+	--shell-gap: var(--main-pad-x);
 }

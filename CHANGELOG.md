@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Refactored the shell into one grid with the sidebar, doc page and outline as direct gap-spaced items.
+
 ## 1.2.0 - 2026-12-23
 
 - Split the default theme layout into separate sidebar, doc page and outline containers while keeping the flat default appearance.

@@ -105,8 +105,7 @@
 	--outline-w: 220px;
 	--content-w: 720px;
 
-	--shell-gap: 0px;
-	--content-gap: var(--main-pad-x);
+	--shell-gap: var(--main-pad-x);
 }
 ~~~
 
@@ -116,8 +115,10 @@ Notes:
 - The `--text-*-mobile` variables replace their regular counterparts at `max-width: 640px`.
 - Print colours are used by the `@media print` rules.
 - `--code-bg` and `--code-block-border` are derived from `--surface` and `--line-strong`; override either the source variable or the derived one.
-- `--doc-page-pad-x` and `--doc-page-pad-y` control the doc page inner padding. The sidebar, doc page and outline are separate containers, so custom themes can style `.sidebar`, `.doc-page` and `.outline` independently.
-- `--shell-gap` sets the horizontal gap between the sidebar and main column; `--content-gap` sets the gap between the doc page and outline.
-- `--sidebar-pad-x` and `--sidebar-pad-y` control the sidebar inner padding; `--sidebar-inset` adds symmetric top/bottom inset around the sticky sidebar; `--main-pad-top` sets the top padding of the main area and the symmetric top/bottom inset of the outline.
+- The sidebar, doc page and outline are direct grid items inside `.shell`; custom themes can style `.sidebar`, `.doc-page` and `.outline` independently.
+- `--doc-page-pad-x` and `--doc-page-pad-y` control the doc page inner padding.
+- `--shell-gap` sets the gap between the shell grid items and defaults to `--main-pad-x`.
+- `--main-pad-x` sets the horizontal padding of the shell; `--main-pad-top` sets the top margin of the doc page and the sticky outline inset.
+- `--sidebar-pad-x` and `--sidebar-pad-y` control the sidebar inner padding; `--sidebar-inset` adds symmetric top/bottom inset around the sticky sidebar.
 - `--sidebar-w`, `--outline-w` and `--content-w` size the content box of their containers; padding and borders are added outside them.
 - Any other selector can be overridden directly in the custom stylesheet. Put extra images and fonts under `public_dir`; relative URLs resolve against `/assets/`.
