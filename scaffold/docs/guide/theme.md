@@ -104,6 +104,7 @@
 	--sidebar-w: 264px;
 	--outline-w: 220px;
 	--content-w: 720px;
+	--shell-w: 1400px;
 
 	--shell-gap: var(--main-pad-x);
 }
@@ -118,6 +119,7 @@ Notes:
 - The sidebar, doc page and outline are direct grid items inside `.shell`; custom themes can style `.sidebar`, `.doc-page` and `.outline` independently.
 - `--doc-page-pad-x` and `--doc-page-pad-y` control the doc page inner padding.
 - `--shell-gap` sets the gap between the shell grid items and defaults to `--main-pad-x`.
+- `--shell-w` limits the width of the shell and topbar.
 - `--main-pad-x` sets the horizontal padding of the shell; `--main-pad-top` sets the top margin of the doc page and the sticky outline inset.
 - `--sidebar-pad-x` and `--sidebar-pad-y` control the sidebar inner padding; `--sidebar-inset` adds symmetric top/bottom inset around the sticky sidebar.
 - `--sidebar-w`, `--outline-w` and `--content-w` size the content box of their containers; padding and borders are added outside them.

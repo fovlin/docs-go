@@ -15,6 +15,8 @@ import (
 	"acovia.net/docs-go/internal/record"
 )
 
+var themeAssets = [...]string{"style.css", "app.js", "init.js"}
+
 func runBuild(app *App) error {
 	start := time.Now()
 
@@ -158,7 +160,7 @@ func (app *App) writeThemeAssets() error {
 		return fmt.Errorf("create asset directory: %w", err)
 	}
 
-	for _, name := range []string{"style.css", "app.js", "init.js"} {
+	for _, name := range themeAssets {
 		data, err := assetsFS.ReadFile("web/" + name)
 		if err != nil {
 			return fmt.Errorf("read theme asset %s: %w", name, err)
@@ -180,7 +182,7 @@ func (app *App) writeThemeAssets() error {
 
 func (app *App) themeVersion() string {
 	hash := sha256.New()
-	for _, name := range []string{"style.css", "app.js", "init.js"} {
+	for _, name := range themeAssets {
 		data, _ := assetsFS.ReadFile("web/" + name)
 		hash.Write(data)
 	}

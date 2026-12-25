@@ -102,6 +102,7 @@
 	--sidebar-w: 264px;
 	--outline-w: 220px;
 	--content-w: 720px;
+	--shell-w: 1400px;
 
 	--shell-gap: var(--main-pad-x);
 }

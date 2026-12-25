@@ -101,6 +101,7 @@
 	--sidebar-w: 264px;
 	--outline-w: 220px;
 	--content-w: 720px;
+	--shell-w: 1400px;
 
 	--shell-gap: var(--main-pad-x);
 }
@@ -428,7 +429,7 @@ svg {
 	gap: var(--shell-gap);
 	align-items: start;
 	width: fit-content;
-	max-width: 100%;
+	max-width: min(100%, var(--shell-w));
 	margin: 0 auto;
 	padding: 0 var(--main-pad-x) 88px;
 	flex: 1;

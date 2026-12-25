@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Refactored the shell into one grid with the sidebar, doc page and outline as direct gap-spaced items.
+- Removed unused logging helpers, a duplicated return and restored the missing `--shell-w` variable.
 
 ## 1.2.0 - 2026-12-23
 

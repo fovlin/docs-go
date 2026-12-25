@@ -227,7 +227,6 @@
 			}
 			setPageMenu(false);
 		});
-
 	}
 
 	window.addEventListener("resize", function () {

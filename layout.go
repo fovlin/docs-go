@@ -63,7 +63,7 @@ func (app *App) renderLayout(page *RenderState) []byte {
 	return []byte(builder.String())
 }
 
-// Dy generate text with page value
+// layoutValues builds the placeholder values for one page.
 func layoutValues(page *RenderState) map[string]string {
 	ogType := "article"
 	if page.URL == "/" {
