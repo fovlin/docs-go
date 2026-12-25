@@ -92,7 +92,6 @@ func layoutValues(page *RenderState) map[string]string {
 		"PageMenuButton": pageMenuButton(page),
 		"PageMenu":       pageMenu(page),
 		"ThemeLabel":     escapeHTML(page.UI.Theme),
-		"ShellClass":     shellClass(page),
 		"Sidebar":        sidebarHTML(page),
 		"PageBody":       page.Body,
 		"DocMeta":        docMeta(page),
@@ -325,13 +324,6 @@ func pageMenu(page *RenderState) string {
 	}
 	b.WriteString("</div>")
 	return b.String()
-}
-
-func shellClass(page *RenderState) string {
-	if len(page.Sidebar) == 0 {
-		return "shell no-sidebar"
-	}
-	return "shell"
 }
 
 func escapeHTML(value string) string {

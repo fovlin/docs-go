@@ -423,11 +423,9 @@ svg {
 }
 
 .shell {
-	--doc-column: calc(var(--content-w) + var(--doc-page-pad-x) * 2);
-	display: grid;
-	grid-template-columns: auto minmax(0, var(--doc-column)) auto;
+	display: flex;
+	align-items: flex-start;
 	gap: var(--shell-gap);
-	align-items: start;
 	width: fit-content;
 	max-width: min(100%, var(--shell-w));
 	margin: 0 auto;
@@ -435,11 +433,8 @@ svg {
 	flex: 1;
 }
 
-.shell.no-sidebar {
-	grid-template-columns: minmax(0, var(--doc-column)) auto;
-}
-
 .sidebar {
+	flex: 0 0 auto;
 	box-sizing: content-box;
 	width: var(--sidebar-w);
 	position: sticky;
@@ -606,6 +601,7 @@ svg {
    ========================================================================== */
 
 .doc-page {
+	flex: 0 1 calc(var(--content-w) + var(--doc-page-pad-x) * 2);
 	min-width: 0;
 	margin-top: var(--main-pad-top);
 	padding: var(--doc-page-pad-y) var(--doc-page-pad-x);
@@ -944,6 +940,7 @@ svg {
    ========================================================================== */
 
 .outline {
+	flex: 0 0 auto;
 	box-sizing: content-box;
 	width: var(--outline-w);
 	position: sticky;
@@ -1190,14 +1187,6 @@ svg {
    ========================================================================== */
 
 @media (max-width: 1240px) {
-	.shell {
-		grid-template-columns: auto minmax(0, var(--doc-column));
-	}
-
-	.shell.no-sidebar {
-		grid-template-columns: minmax(0, var(--doc-column));
-	}
-
 	.outline {
 		display: none;
 	}
@@ -1231,9 +1220,7 @@ svg {
 		display: none;
 	}
 
-	.shell,
-	.shell.no-sidebar {
-		grid-template-columns: minmax(0, var(--doc-column));
+	.shell {
 		--main-pad-x: 24px;
 		--main-pad-top: 32px;
 		padding-bottom: 64px;

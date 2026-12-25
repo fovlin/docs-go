@@ -116,9 +116,9 @@ Notes:
 - The `--text-*-mobile` variables replace their regular counterparts at `max-width: 640px`.
 - Print colours are used by the `@media print` rules.
 - `--code-bg` and `--code-block-border` are derived from `--surface` and `--line-strong`; override either the source variable or the derived one.
-- The sidebar, doc page and outline are direct grid items inside `.shell`; custom themes can style `.sidebar`, `.doc-page` and `.outline` independently.
+- The sidebar, doc page and outline are direct flex items inside `.shell`; custom themes can style `.sidebar`, `.doc-page` and `.outline` independently.
 - `--doc-page-pad-x` and `--doc-page-pad-y` control the doc page inner padding.
-- `--shell-gap` sets the gap between the shell grid items and defaults to `--main-pad-x`.
+- `--shell-gap` sets the gap between the shell items and defaults to `--main-pad-x`.
 - `--shell-w` limits the width of the shell and topbar.
 - `--main-pad-x` sets the horizontal padding of the shell; `--main-pad-top` sets the top margin of the doc page and the sticky outline inset.
 - `--sidebar-pad-x` and `--sidebar-pad-y` control the sidebar inner padding; `--sidebar-inset` adds symmetric top/bottom inset around the sticky sidebar.
