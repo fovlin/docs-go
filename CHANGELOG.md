@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Refactored the shell into one flex row with the sidebar, doc page and outline as direct gap-spaced items.
+- The shell now keeps a stable width from `--shell-w` with centred items instead of sizing to page content.
 - Removed unused logging helpers, a duplicated return and restored the missing `--shell-w` variable.
 - Shared heading IDs, URL safety checks and container heading parsing between the built-in and goldmark renderers.
 

@@ -424,10 +424,10 @@ svg {
 
 .shell {
 	display: flex;
+	justify-content: center;
 	align-items: flex-start;
 	gap: var(--shell-gap);
-	width: fit-content;
-	max-width: min(100%, var(--shell-w));
+	width: min(100%, var(--shell-w));
 	margin: 0 auto;
 	padding: 0 var(--main-pad-x) 88px;
 	flex: 1;
