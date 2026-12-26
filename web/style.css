@@ -1332,13 +1332,6 @@ svg {
 		padding-bottom: 56px;
 	}
 
-	.doc pre {
-		margin-inline: calc(var(--doc-page-pad-x) * -1);
-		border-right: 0;
-		border-left: 0;
-		border-radius: 0;
-	}
-
 	.doc table {
 		display: block;
 		overflow-x: auto;
@@ -1354,7 +1347,7 @@ svg {
 	}
 }
 
-@media (max-width: 380px) {
+@media (max-width: 480px) {
 	.topbar-inner {
 		gap: 4px;
 		padding: 0 8px;
@@ -1369,7 +1362,7 @@ svg {
 	}
 
 	.shell {
-		--main-pad-x: 14px;
+		--main-pad-x: 0px;
 	}
 }
 
